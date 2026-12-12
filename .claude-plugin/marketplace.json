@@ -1,0 +1,11 @@
+{
+  "name": "aigloo",
+  "owner": { "name": "snowbldr" },
+  "plugins": [
+    {
+      "name": "aigloo",
+      "source": "./",
+      "description": "Skills that help AI coding agents work better. Starting with fixparty: a whole-project audit that fixes what it finds."
+    }
+  ]
+}

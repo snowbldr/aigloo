@@ -1,0 +1,9 @@
+{
+  "name": "aigloo",
+  "description": "Skills that help AI coding agents work better. Starting with fixparty: a whole-project audit that fixes what it finds.",
+  "version": "0.1.0",
+  "author": { "name": "snowbldr" },
+  "homepage": "https://github.com/snowbldr/aigloo",
+  "repository": "https://github.com/snowbldr/aigloo",
+  "license": "MIT"
+}
