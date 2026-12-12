@@ -11,6 +11,10 @@ any agent that reads the same format.
 | Skill | What it does |
 |---|---|
 | [fixparty](skills/fixparty/SKILL.md) | A whole-project audit that fixes what it finds. It researches the project first, splits it into lanes (one per major component, plus security, UX and reliability), runs each lane in its own worktree with clear file ownership, then verifies, merges and hands you one ranked list of decisions only you can make. |
+| [orchestrate](skills/orchestrate/SKILL.md) | Token-saving mode for expensive models: the strong model keeps design, decisions and checking, and hands the token-heavy work to cheaper subagents through precise, self-contained specs. |
+| [encounter](skills/encounter/SKILL.md) | Narrates the session as a tabletop combat encounter: every command is a spell, the machine answers as the Dungeon Master, and real exit codes are the dice. Ships drop-in helpers for bash, Node and Go so your own scripts can print the same way. |
+| [print-debug](skills/print-debug/SKILL.md) | Diagnoses 3D print failures by physical mechanism instead of by symptom, with one-variable experiments and predictions written before each print. |
+| [print-coupons](skills/print-coupons/SKILL.md) | Cuts small test prints from the real model (slabs, boxes around a feature, clearance ladders, one plate) so fits, threads and overhangs are proven in minutes before a long print. Reads STL, 3MF, OBJ, OpenSCAD and STEP. |
 
 ## Install
 
@@ -21,16 +25,17 @@ As a Claude Code plugin:
 /plugin install aigloo@aigloo
 ```
 
-Then run `/aigloo:fixparty`.
+Plugin skills carry the pack name: `/aigloo:fixparty`, `/aigloo:print-coupons` and so on.
 
 Or clone it and link the skills you want into your skills folder:
 
 ```bash
 git clone https://github.com/snowbldr/aigloo.git ~/aigloo
 ln -s ~/aigloo/skills/fixparty ~/.claude/skills/fixparty
+ln -s ~/aigloo/skills/print-coupons ~/.claude/skills/print-coupons
 ```
 
-Then run `/fixparty`. A `git pull` in `~/aigloo` updates it.
+Then run `/fixparty`, `/print-coupons` and so on. A `git pull` in `~/aigloo` updates it.
 
 ## fixparty in short
 
@@ -61,6 +66,13 @@ the business rather than by how ugly the code is.
 
 It spends a lot of tokens: several long sessions on a strong model. It is
 meant for the moment before a project's next level, not for every week.
+
+## Requirements
+
+Most skills are plain instructions and need nothing. print-coupons runs a
+small Python tool through [uv](https://docs.astral.sh/uv/) (or any Python
+with trimesh and manifold3d). encounter's helpers need bash, Node or Go,
+whichever you use.
 
 ## License
 

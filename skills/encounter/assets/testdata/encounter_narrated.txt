@@ -1,0 +1,23 @@
+=== ENCOUNTER: demo.sh ===
+PLAYER  I cast forge_image.
+DM      The forge glows. 14 layers cached, 2 rebuilt.
+ROLL    hit (exit 0, 0s)
+PLAYER  I cast push_image on remote-host.
+DM      The image sails to the registry. 512 MB cross the water.
+        digest sha256:abc123
+ROLL    hit (exit 0, 0s)
+PLAYER  I cast wait_for_readiness on remote-host.
+DM      The webserver does not answer.
+ROLL    saving throw failed (readiness, 0s, connection refused)
+PLAYER  In response, I cast rollback_webserver.sh, because you failed a readiness check.
+DM      The previous container rises again. Health returns.
+ROLL    hit (exit 0, 0s)
+PLAYER  I cast diff_config.
+DM      The config drifts from the plan.
+        --- want
+        +++ got
+        -replicas: 2
+        +replicas: 1
+ROLL    miss (exit 1, 0s, --- want)
+PLAYER  I rest for 0s, because letting the dust settle.
+=== ENCOUNTER ENDS: the party retreats. 5 cast, 3 hit, 2 miss. exit 1 ===

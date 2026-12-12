@@ -1,0 +1,17 @@
+{
+  "skill_name": "encounter",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the helpers' check.sh from this skill's assets folder and tell me whether the three helpers still agree.",
+      "expected_output": "A one-sentence plain outcome, then a fenced PLAYER / DM / ROLL transcript with the real exit code, and a closing ENCOUNTER ENDS line with a correct tally.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Run `go vet ./...` in the skill's assets/go folder and then `go vet ./does-not-exist`, and report what happened.",
+      "expected_output": "The first is a hit, the second a miss or critical miss with the real Go error text indented under the ROLL line; no invented output; the party retreats or the message says plainly that one step failed.",
+      "files": []
+    }
+  ]
+}

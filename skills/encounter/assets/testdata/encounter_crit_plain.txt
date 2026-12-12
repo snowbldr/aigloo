@@ -1,0 +1,2 @@
+[demo.sh] open_portal on remote-host ... FAIL (exit 3, 0s, ssh: connect to host remote-host port 22: Connection refused)
+[demo.sh] done. 1 cast, 0 hit, 1 miss. exit 3

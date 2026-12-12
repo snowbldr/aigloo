@@ -1,0 +1,5 @@
+=== ENCOUNTER: demo.sh ===
+PLAYER  I cast open_portal on remote-host.
+DM      The portal collapses.
+ROLL    critical miss (exit 3, 0s, ssh: connect to host remote-host port 22: Connection refused)
+=== ENCOUNTER ENDS: the party retreats. 1 cast, 0 hit, 1 miss. exit 3 ===

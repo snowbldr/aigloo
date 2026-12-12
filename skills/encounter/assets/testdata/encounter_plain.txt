@@ -1,0 +1,12 @@
+[demo.sh] forge_image ... ok (exit 0, 0s)
+[demo.sh] push_image on remote-host ... ok (exit 0, 0s)
+  digest sha256:abc123
+[demo.sh] wait_for_readiness on remote-host ... check failed (readiness, 0s, connection refused)
+[demo.sh] rollback_webserver.sh (because: you failed a readiness check) ... ok (exit 0, 0s)
+[demo.sh] diff_config ... miss (exit 1, 0s, --- want)
+  --- want
+  +++ got
+  -replicas: 2
+  +replicas: 1
+[demo.sh] rest 0s: letting the dust settle
+[demo.sh] done. 5 cast, 3 hit, 2 miss. exit 1
