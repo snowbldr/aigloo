@@ -1,6 +1,6 @@
 {
   "name": "aigloo",
-  "description": "Skills that help AI coding agents work better. Whole-project audits, cheaper orchestration, 3D print coupons and debugging, and more.",
+  "description": "Skills that help AI coding agents work better. Whole-project audits that fix what they find, 3D print coupons and print debugging, and session narration as a tabletop encounter.",
   "version": "0.1.0",
   "author": { "name": "snowbldr" },
   "homepage": "https://github.com/snowbldr/aigloo",

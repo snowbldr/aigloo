@@ -11,10 +11,9 @@ any agent that reads the same format.
 | Skill | What it does |
 |---|---|
 | [fixparty](skills/fixparty/SKILL.md) | A whole-project audit that fixes what it finds. It researches the project first, splits it into lanes (one per major component, plus security, UX and reliability), runs each lane in its own worktree with clear file ownership, then verifies, merges and hands you one ranked list of decisions only you can make. |
-| [orchestrate](skills/orchestrate/SKILL.md) | Token-saving mode for expensive models: the strong model keeps design, decisions and checking, and hands the token-heavy work to cheaper subagents through precise, self-contained specs. |
 | [encounter](skills/encounter/SKILL.md) | Narrates the session as a tabletop combat encounter: every command is a spell, the machine answers as the Dungeon Master, and real exit codes are the dice. Ships drop-in helpers for bash, Node and Go so your own scripts can print the same way. |
-| [print-debug](skills/print-debug/SKILL.md) | Diagnoses 3D print failures by physical mechanism instead of by symptom, with one-variable experiments and predictions written before each print. |
-| [print-coupons](skills/print-coupons/SKILL.md) | Cuts small test prints from the real model (slabs, boxes around a feature, clearance ladders, one plate) so fits, threads and overhangs are proven in minutes before a long print. Reads STL, 3MF, OBJ, OpenSCAD and STEP. |
+| [print-debug](skills/print-debug/SKILL.md) | Diagnoses 3D print failures by physical mechanism instead of by symptom: cheap tests that tell look-alike causes apart, then one-variable experiments with predictions written before each print. |
+| [print-coupons](skills/print-coupons/SKILL.md) | Cuts small test prints from the real model so fits, threads and overhangs are proven in minutes before a long print. Finds round holes and pegs, thin walls and overhangs in the mesh, ladders one feature's clearance without touching the rest, and plates the pieces as named 3MF objects. Reads STL, 3MF, OBJ, OpenSCAD and STEP. |
 
 ## Install
 
@@ -53,11 +52,14 @@ What happens:
    flight, decisions already made, and what touches production.
 2. Lanes. One per major component, each owning its folders. Security owns
    security fixes everywhere. UX reports its findings to the UI lane, which
-   owns the UI files. At most six lanes write at once.
-3. Fix or hold. Lanes fix bugs (with a test), dead code, duplication and
-   needless layers. Anything that changes what production does, removes a
-   feature, or touches money, customers or outside accounts is held for you.
-4. Merge. Every claimed fix is spot-checked, the branches are merged on one
+   owns the UI files. Lanes that do not apply are skipped with a reason. At
+   most six lanes write at once, and none starts until you say go.
+3. Fix or hold. Lanes fix bugs (with a test that fails without the fix),
+   dead code, duplication and needless layers. Anything that changes what
+   production does, removes a feature, or touches money, customers or
+   outside accounts is held for you.
+4. Merge. Every lane's report and diff are checked, its claimed fixes
+   spot-checked by reverting them, and the branches merged on one
    integration branch with every gate green, and nothing is pushed or
    deployed without your word.
 

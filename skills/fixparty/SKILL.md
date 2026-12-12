@@ -21,6 +21,18 @@ one integration branch with every project gate green, and the operator has
 one ranked list of decisions only they can make. Never deploy or push to
 the default branch without the operator's word in this conversation.
 
+Cost: several long sessions on a strong model, often hours of work. It is
+meant for a project that has grown past what one review can hold. For a
+small project (one component, under about ten thousand lines) say so and
+offer the cheaper route instead: one session, or the harness's own review
+commands (in Claude Code, /code-review, /security-review and /simplify).
+
+Keep a ledger, `fixparty-ledger.md` next to the recon notes: the start
+commit, each lane with its branch, worktree, state and report path, every
+merge, every ruling you make ("what, why, cost if wrong"). After a long
+run your memory of it is compacted; trust the ledger and `git log` over
+your recollection.
+
 ## Phase 1: recon (you, before any lane starts)
 
 The lanes start blank. Everything they must not rediscover, and everything
@@ -48,7 +60,10 @@ Find and write down:
 5. In-flight and off-limits work. `git status`, open branches and
    worktrees, open PRs, other running sessions, untracked files, dormant
    or paused features named in the docs, areas another branch is
-   rewriting. Lanes report on these but do not edit them.
+   rewriting. Lanes report on these but do not edit them. Lane worktrees
+   start from a commit, so uncommitted changes are invisible to them: if
+   the tree is dirty, ask the operator to commit or stash first, or name
+   the dirty files as off-limits. Record the start commit in the ledger.
 6. Settled decisions. Search project memory (memory files, any memory
    tool the session has, decision docs, ledgers, ADRs) for what was already decided and why, so no
    lane "fixes" a deliberate choice. Quote them in the briefs.
@@ -58,8 +73,10 @@ Find and write down:
 8. The humans. Who uses the UI and for what job; the main flows. The UX
    lane needs this.
 
-Write it to a scratch folder outside the repo as `fixparty-recon.md`. It is the record every
-lane is briefed from.
+Write it as `fixparty-recon.md` in a scratch folder outside the repo. It
+is the record every lane is briefed from, but a lane in another session or
+sandbox may not be able to read your scratch folder, so put the parts each
+lane needs into its brief itself rather than pointing at the file.
 
 ## Phase 2: plan the lanes
 
@@ -82,13 +99,17 @@ Cross-cutting lanes, on by default:
   finding goes to the UI lane, which owns those files. The UX lane writes
   its report as it goes and ends with a findings list the UI lane can act
   on (screen, problem, proposed change, severity). You forward that list
-  to the UI lane's session as soon as it arrives, and the UI lane fixes
+  to the UI lane's session as soon as it arrives (if your harness cannot
+message a running lane, run the UX lane first and put its list into the UI
+lane's brief), and the UI lane fixes
   what is safe on its own branch and marks each item FIXED, OPERATOR or
   OPEN in its report. If the project has no UI lane, the UX lane owns the
   UI files instead.
 - Reliability: what happens at the edges. Timeouts on every outside call,
   retries and idempotency, what a failure tells a human, stuck states with
-  no sweeper, unbounded growth, scheduled work that never runs. Reports
+  no sweeper, unbounded growth, scheduled work that never runs, errors
+  swallowed or turned into silent fallbacks, results dropped or truncated
+  without a word, config that differs between environments. Reports
   from earlier runs found the worst risks here. Fold it into the backend
   component lane when the project has one small backend.
 
@@ -103,11 +124,16 @@ Opt-in lanes, only when recon shows a signal (say which signal):
   half-built things. Report only; deleting a feature is an operator call.
 - Performance: only with a named constraint and a way to measure it.
 
+Skip lanes that do not apply, and say why in the table: a library or CLI
+has no UX lane and little reliability surface; a static site has no data
+lane. A skipped lane is "not applicable: <reason>", never silently absent.
+
 Keep at most six lanes writing at once. More lanes mean more overlap, more
 merge work and a longer decision list for the operator; past six the
 return drops. Show the operator the lane table (lane, owns, does not
-touch, why) in one message and start; do not wait for approval unless
-recon found something that changes the scope.
+touch, why, or why skipped) with a rough cost (number of long sessions)
+in one message, and wait for their go before starting. If they already
+said to go ahead without asking, start.
 
 ## Phase 3: brief and start the lanes
 
@@ -132,6 +158,10 @@ Every brief is self-contained and has:
   file by path.
 - How to run its gates privately (DB name, ports, timeouts), and which
   suites must not run while others do.
+- Prove before fixing. A pattern match is a candidate, not a finding:
+  read the code path, and for a bug write the test first and watch it
+  fail. Each fix's test must fail with the fix reverted and pass with it
+  in; say so in the report with the command that shows it.
 - Fix versus hold. Fix: bugs with a test that shows them, dead code,
   duplication, needless layers, wrong names, missing tests on touched
   code. Hold for the operator: anything that changes what production
@@ -147,7 +177,8 @@ Every brief is self-contained and has:
 - Discipline: small commits, one concern each; every gate green before
   each commit; never push, deploy, merge or switch the main checkout's
   branch; end with a summary naming the branch, the commits and the
-  operator list.
+  operator list, and a last line in this form so the host can check it:
+  `Report written: <path> | commits: <n> | fixed: <n> | operator: <n> | open: <n>`.
 
 Security and reliability lanes may use read-only sub-reviewers for wide
 sweeps, but must re-read each finding in the source before acting on it.
@@ -158,19 +189,34 @@ As each lane reports (forward the UX findings list to the UI lane the
 moment it arrives; the UI lane is not done until it has answered every
 item):
 
-1. Read its report and diff. Spot-check its top three FIXED claims: the
-   test exists and fails without the fix. A note is a report, not proof.
-2. When all lanes are in, create an integration branch in its own
+1. Check it is really done: the report file exists on its branch, the
+   branch's diff matches what the report claims, and the lane's gates pass
+   when you run them fresh in its worktree. A lane that went quiet without
+   a report is not done; send it back to finish. A note is a report, not
+   proof.
+2. Spot-check its top three FIXED claims: revert the fix, run its test and
+   watch it fail, restore the fix and watch it pass.
+3. Merge duplicate findings across lanes: same file and line, or the same
+   root cause seen from two angles. Keep the higher severity; a finding
+   two lanes reached independently ranks higher.
+4. When all lanes are in, create an integration branch in its own
    worktree. Merge lanes one at a time, smallest risk first, running the
    affected gates after each. Doc conflicts (progress logs, import
    lists): keep both sides. Code conflicts where two lanes fixed the same
    thing: keep the stricter version and adjust its tests; say which.
-3. Run every gate the deploy runs, on the integration branch, alone.
-4. Report to the operator: what changed per lane (one line each), what
+5. Run every gate the deploy runs, on the integration branch, alone.
+   Before listing a held or open item for the operator, check it still
+   stands on the integration branch; another lane may have fixed it.
+6. Report to the operator: what changed per lane (one line each), what
    was verified and how, and one merged decision list ranked by risk,
    each item with its exact action. Then ask whether to fast-forward the
    default branch and deploy, using the project's own deploy path.
 
 If a lane is stuck or its branch breaks the gates, send it back to that
 session with the failure; do not fix lane work yourself beyond a merge
-conflict.
+conflict. Cap it: after two rounds back, list it as an open item for the
+operator instead.
+
+After the operator has the report, offer to remove the lane worktrees and
+branches that were merged. Remove them only on their word; leave unmerged
+ones alone.

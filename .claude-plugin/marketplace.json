@@ -1,11 +1,16 @@
 {
   "name": "aigloo",
-  "owner": { "name": "snowbldr" },
+  "owner": {
+    "name": "snowbldr"
+  },
+  "metadata": {
+    "description": "aigloo: skills that help AI coding agents do better work."
+  },
   "plugins": [
     {
       "name": "aigloo",
       "source": "./",
-      "description": "Skills that help AI coding agents work better. Whole-project audits, cheaper orchestration, 3D print coupons and debugging, and more."
+      "description": "Skills that help AI coding agents work better. Whole-project audits that fix what they find, 3D print coupons and print debugging, and session narration as a tabletop encounter."
     }
   ]
 }
