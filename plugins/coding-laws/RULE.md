@@ -33,6 +33,3 @@ disagree, the project's rules win.
 9. Reliability, then stability, then performance, then efficiency. Never
    trade one for a trait to its right, and never remove a check to gain
    speed.
-
-Laws 1 to 7 are adapted from ideas in two MIT-licensed projects: pstack
-(github.com/cursor/plugins) and ponytail (github.com/DietrichGebert/ponytail).
