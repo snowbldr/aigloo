@@ -120,7 +120,9 @@ The tool is `evolve.py` in this skill's folder. Run it with
     uv run <skill folder>/evolve.py probe problem.py -o out
 
 The problem is one Python file. `example/paths.py` is a complete one (paths
-for a park, on a grid, from noise); read it before writing yours. Add
+for a park, on a grid, from noise); read it before writing yours.
+`example/results/` shows one full run of it, from the reference designs to
+the refined result, with the pictures and numbers the driver gave. Add
 libraries with `uv run --with scipy evolve.py ...`.
 
 | Name | What it is |
