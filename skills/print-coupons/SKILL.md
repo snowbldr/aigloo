@@ -23,21 +23,25 @@ a decision.
 
 ## 1. Get a mesh
 
-The tool is `coupons.py` in this skill's folder. Run it with uv, which
-fetches its dependencies on first use:
+The tool is `coupons.py` in this skill's folder. Run it with
+[uv](https://docs.astral.sh/uv/), which fetches its dependencies on first use:
 
     uv run <skill folder>/coupons.py info part.stl
 
 Without uv: `pip install trimesh manifold3d numpy lxml networkx pillow`,
-then run it with python. `test_coupons.py` next to it checks the tool on a
+then run it with python. The geometry comes from
+[trimesh](https://trimesh.org/) for reading and writing meshes and
+[Manifold](https://github.com/elalish/manifold) for cuts and slices. `test_coupons.py` next to it checks the tool on a
 part with known features (`uv run test_coupons.py`); run it once if the
 tool or its dependencies changed.
 
 - STL, 3MF, OBJ, PLY, GLB, OFF: read directly.
-- OpenSCAD (`.scad`): rendered through `openscad -o` when it is on PATH.
+- [OpenSCAD](https://openscad.org/) (`.scad`): rendered through `openscad -o` when it is on PATH.
 - STEP (`.step`, `.stp`): through cadquery (`uv run --with cadquery ...`),
   tessellated to 0.01 mm so facets do not swamp a 0.05 mm ladder step.
-- Code CAD (CadQuery, build123d, sdfx and the like): export STL, and
+- Code CAD ([CadQuery](https://github.com/CadQuery/cadquery),
+  [build123d](https://github.com/build123d/build123d),
+  [sdfx](https://github.com/deadsy/sdfx) and the like): export STL, and
   prefer making ladder variants in the code when the feature is not round.
 - Anything else: ask the user to export STL or 3MF.
 
@@ -139,8 +143,9 @@ ladder rather than trusted:
 | slip, slides freely | 0.2 to 0.4 |
 | loose, wobbles | 0.5 and up |
 
-A ladder of 0, 0.05, 0.1, 0.2, 0.3, 0.4 (the spacing OrcaSlicer's tolerance
-test uses) covers most questions in one plate. Ladder one side of a mating
+A ladder of 0, 0.05, 0.1, 0.2, 0.3, 0.4 (the spacing OrcaSlicer's
+[tolerance test](https://github.com/OrcaSlicer/OrcaSlicer/wiki/tolerance_calib)
+uses) covers most questions in one plate. Ladder one side of a mating
 pair against the real other side; laddering both at once teaches nothing.
 
 For a feature that is not round, change the parameter in the CAD or code
@@ -155,7 +160,7 @@ plate itself and any file with the same content as one already placed,
 warns when a piece or the plate is bigger than the bed (`--width`,
 `--depth`), and prints where each piece went.
 
-Use 3MF: each piece stays a separate object named after its file
+Use [3MF](https://3mf.io/): each piece stays a separate object named after its file
 (`hole_p0_20`), so the slicer shows which is which and can give each its
 own settings. Ladder steps look alike on the bed, so also write down their
 order on the plate from the printed layout.

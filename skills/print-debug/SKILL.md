@@ -10,8 +10,11 @@ in versus heat out, support of fresh material, adhesion, machine motion,
 material state. Name the mechanism before prescribing a fix; a fix without
 a mechanism is a guess that costs a print.
 
-Symptom guides (Ellis' Print Tuning Guide, the Simplify3D print quality
-guide, slicer calibration menus) are good catalogs and worth pointing the
+Symptom guides
+([Ellis' Print Tuning Guide](https://ellis3dp.com/Print-Tuning-Guide/), the
+[Simplify3D print quality guide](https://www.simplify3d.com/resources/print-quality-troubleshooting/),
+slicer calibration menus such as
+[OrcaSlicer's](https://github.com/OrcaSlicer/OrcaSlicer/wiki/calibration_guide)) are good catalogs and worth pointing the
 user to. This skill adds the method: find which mechanism binds, prove it
 with the cheapest test that separates it from its look-alikes, change one
 thing, and write down what each outcome will mean before the print starts.
@@ -31,7 +34,8 @@ Ask only what the photos and context do not show:
      to features (overhangs, small islands, seams, travel paths, corners)
 3. Nozzle and line width against the smallest features. Walls thinner than
    about one line width either vanish or turn into gap fill; a variable
-   width wall generator (Arachne, the default in current Prusa, Orca,
+   width wall generator
+   ([Arachne](https://help.prusa3d.com/article/arachne-perimeter-generator_352769), the default in current Prusa, Orca,
    Bambu and Cura) prints narrower walls than the classic one. A 0.6 or
    0.8 nozzle on a part with 0.8 mm walls is a common silent cause. Layer
    height over about half the nozzle diameter makes weak, sausage-like
@@ -80,7 +84,8 @@ another.
   Small single-wall parts rarely reach it.
 - Adhesion-limited: first layer squish, bed temperature, surface
   cleanliness and the material and surface pair.
-- Motion-limited: acceleration, belt tension, input shaping, loose
+- Motion-limited: acceleration, belt tension,
+  [input shaping](https://www.klipper3d.org/Resonance_Compensation.html), loose
   mechanics.
 
 ## 4. Mechanism catalog
@@ -123,7 +128,8 @@ hypothesis to test on this printer, not a rule.
 
 - One variable per print. A two-knob change that works teaches nothing.
 - Calibrate in order, since each step assumes the ones before it: extruder
-  and flow sanity, first layer, pressure advance, flow (extrusion
+  and flow sanity, first layer,
+  [pressure advance](https://www.klipper3d.org/Pressure_Advance.html), flow (extrusion
   multiplier), cooling, retraction. A mechanical change sends you back to
   the start of that list.
 - Shrink the test article to the failing feature. Cut the model to the

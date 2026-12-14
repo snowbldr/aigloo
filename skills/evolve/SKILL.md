@@ -5,7 +5,8 @@ description: Run an evolutionary (genetic) search on any design or optimisation 
 
 # evolve
 
-An evolutionary search makes many candidates, scores them, keeps the good
+An evolutionary search
+([genetic algorithm](https://en.wikipedia.org/wiki/Genetic_algorithm)) makes many candidates, scores them, keeps the good
 ones, changes them a little and repeats. It is patient and has no taste, so
 it finds designs nobody would think of, and it also finds every mistake in the
 score. Most of the work is therefore not the search. It is building a score
@@ -113,7 +114,8 @@ reversible choice, and say which one you picked.
 
 ## 2. Build the problem file
 
-The tool is `evolve.py` in this skill's folder. Run it with uv:
+The tool is `evolve.py` in this skill's folder. Run it with
+[uv](https://docs.astral.sh/uv/):
 
     uv run <skill folder>/evolve.py probe problem.py -o out
 

@@ -8,9 +8,13 @@ description: How to make something faster, cheaper or better without fooling you
 Most optimization effort is wasted on the wrong part, measured badly, or
 spent making a number look good while the real result gets worse. This
 skill is the order of work that prevents all three. It draws on Goldratt's
-theory of constraints, Brendan Gregg's USE method, Knuth on premature
-optimization, Amdahl's law, Little's law and Kingman's formula, and
-Goodhart's law.
+[theory of constraints](https://en.wikipedia.org/wiki/Theory_of_constraints), Brendan Gregg's
+[USE method](https://www.brendangregg.com/usemethod.html), Knuth on
+premature optimization
+(["Structured Programming with go to Statements"](https://doi.org/10.1145/356635.356640),
+1974), [Amdahl's law](https://en.wikipedia.org/wiki/Amdahl%27s_law), [Little's law](https://en.wikipedia.org/wiki/Little%27s_law)
+and [Kingman's formula](https://en.wikipedia.org/wiki/Kingman%27s_formula), and
+[Goodhart's law](https://en.wikipedia.org/wiki/Goodhart%27s_law).
 
 Done means: the user knows what the constraint was, what changed, how much
 the real result improved with the evidence (runs, errors, conditions), what
@@ -99,7 +103,7 @@ A number is checked before it is trusted:
 Stop when the outcome clears the bar the user set, or when the constraint
 has moved elsewhere. Then the old constraint is no longer worth work:
 measure again and name the new one, or stop. Good enough now beats
-perfect later (Simon: satisfice), and each extra gain costs more than the
+perfect later ([Simon: satisfice](https://en.wikipedia.org/wiki/Satisficing)), and each extra gain costs more than the
 last.
 
 Keep slack. A system tuned to the edge has no room for a bad day.

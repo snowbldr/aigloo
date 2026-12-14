@@ -25,7 +25,8 @@ Cost: several long sessions on a strong model, often hours of work. It is
 meant for a project that has grown past what one review can hold. For a
 small project (one component, under about ten thousand lines) say so and
 offer the cheaper route instead: one session, or the harness's own review
-commands (in Claude Code, /code-review, /security-review and /simplify).
+commands (in Claude Code, /code-review, /security-review and /simplify;
+see [its commands](https://code.claude.com/docs/en/commands)).
 
 Keep a ledger, `fixparty-ledger.md` next to the recon notes: the start
 commit, each lane with its branch, worktree, state and report path, every
@@ -143,7 +144,7 @@ the Claude Code desktop app, `start_session` with `use_worktree: true` and
 `context` "fresh" gives each lane a session the operator can open and
 steer; elsewhere, a subagent with worktree isolation (`isolation:
 "worktree"` on the Agent tool), or a worktree per lane by hand
-(`git worktree add`). Sessions are better than subagents for this: lanes
+([`git worktree add`](https://git-scm.com/docs/git-worktree)). Sessions are better than subagents for this: lanes
 run for a long time and the operator may want to talk to one.
 
 Every brief is self-contained and has:
