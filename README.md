@@ -14,6 +14,34 @@ any agent that reads the same format.
 | [encounter](skills/encounter/SKILL.md) | Narrates the session as a tabletop combat encounter: every command is a spell, the machine answers as the Dungeon Master, and real exit codes are the dice. Ships drop-in helpers for bash, Node and Go so your own scripts can print the same way. |
 | [print-debug](skills/print-debug/SKILL.md) | Diagnoses 3D print failures by physical mechanism instead of by symptom: cheap tests that tell look-alike causes apart, then one-variable experiments with predictions written before each print. |
 | [print-coupons](skills/print-coupons/SKILL.md) | Cuts small test prints from the real model so fits, threads and overhangs are proven in minutes before a long print. Finds round holes and pegs, thin walls and overhangs in the mesh, ladders one feature's clearance without touching the rest, and plates the pieces as named 3MF objects. Reads STL, 3MF, OBJ, OpenSCAD and STEP. |
+| [before-optimizing](skills/before-optimizing/SKILL.md) | Makes something faster or cheaper without fooling yourself: say what better means and guard the number against gaming, find the one constraint by measurement, try the cheapest lever first, compare alternated runs against a bar set in advance, and stop when the constraint moves. Built on Goldratt, Gregg's USE method, Amdahl, Little, Kingman and Goodhart. |
+| [grounded-research](skills/grounded-research/SKILL.md) | Researches the rules that bind you (laws, regulations, platform terms, licences, contracts) from the actual text: every statement cites the text on file with its section and the date read, or is marked from memory and never acted on. Writes the case against before a position, keeps decision records, and drafts one question at a time for a professional. Not legal advice. |
+| [evolve](skills/evolve/SKILL.md) | Runs an evolutionary search on a design or optimisation problem. It interviews you until the problem can be modelled, sorts real limits from assumptions, proves the score on designs you already know, then searches in one-minute runs whose results you judge before anything long starts. After every run it sends you a review packet: the result in the form you judge it by (pictures for shapes and layouts, the key numbers for parameters or schedules), problems it found on its own with the evidence, and the rules in force. Ships a driver (natural-law randomness, logged stall breakers, sprints that seed long runs, finer-model rescoring, a rough search then refinement pass), a catalogue of techniques, a list of mistakes to avoid and a worked example. |
+
+## Rules
+
+A rule is an instruction meant to apply to every request, so it ships as
+a plugin that adds it to every session's context, not as a skill that
+loads only when the agent thinks it fits.
+
+| Rule | What it does |
+|---|---|
+| [say-your-reading](plugins/say-your-reading/RULE.md) | For requests that can be read more than one way. Say in one line how you read a word like smooth, clean or better, and go ahead; ask one short question only when you truly cannot tell which reading is meant and a wrong guess would be costly (a long run, something that cannot be undone, something about to be printed or bought). Settle small details yourself and never add what was not asked for. |
+| [done-means](plugins/done-means/RULE.md) | For finishing work. Write the done condition before the work, as an outcome you could observe. Shortcuts in how, never in what: a requirement left out is not done. A claim of done carries its evidence, requirement by requirement. Stop the line on a defect instead of shipping around it. Answer first. Drawn from Lamport, Simon, Feynman, Toyota and Minto. |
+| [coding-laws](plugins/coding-laws/RULE.md) | Nine laws for code an agent writes: run twice and die midway, a test can fail, reproduce before fixing, a mistake seen twice becomes a guard, one writer and one way, a shortcut names its limit, a number is checked before it is trusted, no cap before an issue, and reliability before speed. |
+
+Each rule is its own plugin, so take only the ones you want. Install one
+for every project with the second line, or for one project with the last
+line, run from inside that project (say-your-reading shown):
+
+```bash
+claude plugin marketplace add snowbldr/aigloo
+claude plugin install say-your-reading@aigloo
+claude plugin install say-your-reading@aigloo --scope project
+```
+
+Or paste a rule's `RULE.md` into your `CLAUDE.md`, or your agent's
+`AGENTS.md`, under its own heading.
 
 ## Install
 
@@ -73,7 +101,8 @@ meant for the moment before a project's next level, not for every week.
 
 Most skills are plain instructions and need nothing. print-coupons runs a
 small Python tool through [uv](https://docs.astral.sh/uv/) (or any Python
-with trimesh and manifold3d). encounter's helpers need bash, Node or Go,
+with trimesh and manifold3d). evolve runs its driver through uv too (or any
+Python with pillow). encounter's helpers need bash, Node or Go,
 whichever you use.
 
 ## License

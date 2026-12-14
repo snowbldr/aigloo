@@ -1,0 +1,15 @@
+{
+  "description": "Adds the done-means rule to every session's context",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/RULE.md\""
+          }
+        ]
+      }
+    ]
+  }
+}

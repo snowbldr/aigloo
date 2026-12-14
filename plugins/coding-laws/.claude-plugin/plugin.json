@@ -1,0 +1,9 @@
+{
+  "name": "coding-laws",
+  "description": "Always-on coding laws: run twice and die midway, tests that can fail, reproduce before fixing, a mistake seen twice becomes a guard, one writer one way, shortcuts name their limit, numbers checked before trusted, no cap before an issue, reliability first.",
+  "version": "0.1.0",
+  "author": { "name": "snowbldr" },
+  "homepage": "https://github.com/snowbldr/aigloo",
+  "repository": "https://github.com/snowbldr/aigloo",
+  "license": "MIT"
+}
