@@ -83,119 +83,144 @@ a:hover { color: var(--ice); }
   border-radius: 6px;
 }
 
-/* ---------------------------------------------------------------- hero */
+/* ---------------------------------------------------------------- top */
 
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  align-items: end;
-  gap: clamp(1.5rem, 4vw, 4rem);
-  padding: clamp(3.5rem, 10vh, 7rem) 0 clamp(3rem, 8vh, 5rem);
+.top {
+  padding: clamp(2.5rem, 7vh, 4.5rem) 0 0;
+  text-align: center;
 }
 
-.name {
-  margin: 0 0 1.5rem;
-  font-family: var(--display);
-  font-weight: 300;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  color: var(--frost);
-}
-
-h1 {
+.wordmark {
   margin: 0;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  /* frost on the letters: bright at the top, glacier blue where it thickens */
-  background: linear-gradient(175deg, #ffffff 0%, #e3f5ff 38%, #9fd3ef 72%, #5aa7d3 100%);
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  background: linear-gradient(176deg, #ffffff 10%, #d8f0fc 45%, #8cc6e6 80%, #4f9ccb 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 22px rgba(169, 220, 243, 0.28));
+  filter: drop-shadow(0 0 26px rgba(169, 220, 243, 0.25));
+}
+
+h1 {
+  margin: 1.1rem auto 0;
+  max-width: 34ch;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--frost);
   text-wrap: balance;
 }
 
-.sub {
-  margin: 1.4rem 0 0;
-  max-width: 30ch;
-  font-family: var(--display);
-  font-weight: 300;
-  font-size: clamp(1.1rem, 1.9vw, 1.4rem);
-  line-height: 1.35;
-  color: var(--frost);
-}
-
 .say {
-  margin: 1.5rem 0 0;
-  max-width: 46ch;
-  color: rgba(234, 247, 255, 0.78);
+  margin: 0.8rem auto 0;
+  max-width: 52ch;
+  color: rgba(234, 247, 255, 0.7);
 }
 
-.hero-actions {
+/* ---------------------------------------------------------------- the igloo */
+
+.stage { padding: 0.5rem 0 2rem; }
+
+.igloo {
+  display: block;
+  width: min(100%, 64rem);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.igloo .block, .igloo .tunnel, .igloo .powder, .igloo .glint, .igloo .slab {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.igloo .mortar { fill: #4d7fa5; }
+.igloo .face { stroke: rgba(255, 255, 255, 0.55); stroke-width: 0.8; stroke-linejoin: round; }
+.igloo .round { fill: url(#roundfill); pointer-events: none; }
+.igloo .form { pointer-events: none; }
+.igloo .grain { opacity: 0.5; mix-blend-mode: overlay; pointer-events: none; }
+.igloo .glint { fill: url(#glintfill); opacity: 0; pointer-events: none; mix-blend-mode: soft-light; }
+
+.igloo .skill { cursor: pointer; outline: none; }
+.igloo .skill .face { transition: filter 0.2s ease; }
+.igloo .skill:hover .face, .igloo .skill:focus-visible .face { filter: brightness(1.08) drop-shadow(0 0 6px rgba(115, 245, 217, 0.9)); }
+.igloo .skill.chosen .face { stroke: var(--aurora); stroke-width: 2.2; filter: drop-shadow(0 0 10px rgba(115, 245, 217, 0.85)); }
+.igloo .glyph { fill: none; stroke: #2f6690; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.igloo .glyph-light { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.igloo .skill.chosen .glyph { stroke: #0f6e5c; }
+
+.igloo .tunnel-shell { fill: #cfe8f6; stroke: rgba(255, 255, 255, 0.7); stroke-width: 1; }
+.igloo .tunnel-rim { fill: none; stroke: #ffffff; stroke-width: 5; stroke-linecap: round; opacity: 0.9; }
+.igloo .door { fill: #0a1d2d; }
+.igloo .lamp { fill: url(#lampglow); opacity: 0.8; mix-blend-mode: screen; }
+
+.igloo .cap-snow { fill: #ffffff; opacity: 0.95; }
+.igloo .drift path { fill: url(#drift); }
+.igloo .ground { opacity: 0.55; }
+.igloo .ground-shadow { fill: #a9dcf3; opacity: 0.2; }
+.igloo .powder { fill: #ffffff; pointer-events: none; }
+
+.igloo .slab { cursor: pointer; outline: none; }
+.igloo .slab-top { fill: #f2fafe; }
+.igloo .slab-face { fill: #b8dbee; stroke: rgba(255, 255, 255, 0.6); }
+.igloo .slab-label { font-family: var(--display); font-weight: 500; font-size: 21px; fill: #2a5f86; letter-spacing: -0.01em; pointer-events: none; }
+.igloo .slab:hover .slab-face, .igloo .slab:focus-visible .slab-face { fill: #c8e6f5; filter: drop-shadow(0 0 6px rgba(115, 245, 217, 0.8)); }
+.igloo .slab.chosen .slab-face { stroke: var(--aurora); stroke-width: 2.2; filter: drop-shadow(0 0 10px rgba(115, 245, 217, 0.8)); }
+
+/* The index under the igloo: the same picks, as words. */
+.index {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2rem;
+  justify-content: center;
+  gap: 0.6rem 2.5rem;
+  margin: 1.5rem auto 0;
+  max-width: 60rem;
 }
 
-.button {
-  display: inline-block;
-  padding: 0.8rem 1.35rem;
+.names { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.5rem; }
+.names-title { margin: 0 0.3rem 0 0; font-size: 0.9rem; color: rgba(234, 247, 255, 0.55); }
+.names ul { display: contents; list-style: none; }
+
+.name {
+  padding: 0.3rem 0.75rem;
+  border: 0;
   border-radius: 999px;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--ink);
-  background: linear-gradient(180deg, #ffffff, #bfe4f6);
-  box-shadow: inset 0 -3px 0 rgba(23, 80, 122, 0.25), 0 10px 30px -12px rgba(169, 220, 243, 0.6);
-}
-
-.button:hover { color: var(--ink); background: linear-gradient(180deg, #ffffff, #d6f0fb); }
-
-.button.ghost {
+  font: inherit;
+  font-size: 0.92rem;
   color: var(--ice);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px rgba(169, 220, 243, 0.45);
+  background: rgba(169, 220, 243, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(169, 220, 243, 0.25);
+  cursor: pointer;
 }
 
-.button.ghost:hover { box-shadow: inset 0 0 0 1px var(--ice); }
+.name:hover { background: rgba(169, 220, 243, 0.18); }
+.name.chosen { color: var(--ink); background: var(--aurora); box-shadow: none; }
 
-/* ---------------------------------------------------------------- igloo */
-
-.igloo { width: 100%; height: auto; overflow: visible; }
-
-.igloo .shadow { fill: none; stroke: rgba(169, 220, 243, 0.25); stroke-width: 14; stroke-linecap: round; filter: blur(6px); }
-
-.igloo .block {
-  fill: url(#ice);
-  stroke: rgba(255, 255, 255, 0.85);
-  stroke-width: 1.2;
-  animation: lay 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
-  animation-delay: calc(var(--k) * 0.16s + var(--n) * 0.035s + 0.15s);
+.reading {
+  max-width: 44rem;
+  min-height: 10.5rem;
+  margin: 1.5rem auto 0;
+  padding: 1.4rem 1.6rem;
+  border-radius: 16px;
+  background: rgba(11, 34, 54, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(169, 220, 243, 0.2);
+  backdrop-filter: blur(8px);
 }
 
-.igloo .block.lit { fill: #f7fcff; }
-
-/* the gaps between blocks: a ghost of the dome until the blocks are laid */
-.igloo .mortar { fill: rgba(169, 220, 243, 0.16); animation: mortar 1.6s ease-in 0.2s both; }
-
-@keyframes mortar { to { fill: #8ec3e0; } }
-
-@keyframes lay {
-  from { transform: translateY(-38px); opacity: 0; }
-  to { transform: none; opacity: 1; }
-}
-
-.igloo .tunnel {
-  animation: lay 0.6s ease-out both;
-  animation-delay: 1.7s;
-}
+.reading .kind { margin: 0; font-size: 0.88rem; color: var(--aurora); }
+.reading h3 { margin: 0.3rem 0 0; }
+.reading .line { margin: 0.4rem 0 0; font-weight: 600; color: var(--frost); }
+.reading p { margin: 0.5rem 0 0.8rem; max-width: var(--measure); color: rgba(234, 247, 255, 0.82); }
+.reading .empty .line { margin-top: 0; }
 
 /* ---------------------------------------------------------------- sections */
 
-main > section { padding: clamp(3rem, 8vh, 5rem) 0; }
+main > section + section { padding: clamp(3rem, 8vh, 5rem) 0; }
 
 h2 {
   margin: 0;
@@ -206,91 +231,11 @@ h2 {
   color: var(--ice);
 }
 
-h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.05rem; letter-spacing: -0.01em; }
+h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.15rem; letter-spacing: -0.01em; }
 
 .lede { margin: 0.75rem 0 2rem; max-width: var(--measure); color: rgba(234, 247, 255, 0.78); }
 
 .aside { margin: 1.25rem 0 0; font-size: 0.95rem; color: rgba(234, 247, 255, 0.65); }
-
-/* The foundation: one long slab of ice with seams, not three cards. */
-.rule-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(234, 247, 255, 0.09), rgba(169, 220, 243, 0.03));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(169, 220, 243, 0.18), 0 30px 60px -40px rgba(115, 245, 217, 0.35);
-  backdrop-filter: blur(6px);
-}
-
-.rule { padding: 1.6rem 1.5rem 1.7rem; }
-.rule + .rule { border-left: 1px solid rgba(169, 220, 243, 0.18); }
-.rule h3 a { color: var(--ice); text-decoration: none; }
-.rule h3 a:hover { text-decoration: underline; }
-.rule .line { margin: 0.6rem 0 0; font-weight: 600; color: var(--frost); }
-.rule .more { margin: 0.6rem 0 0; font-size: 0.95rem; color: rgba(234, 247, 255, 0.72); }
-
-/* The wall: skills laid in running bond, each row offset by half a block. */
-.wall { display: grid; gap: 1.5rem; }
-
-.bricks {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.skill:nth-child(1) { grid-column: 1 / 3; }
-.skill:nth-child(2) { grid-column: 3 / 5; }
-.skill:nth-child(3) { grid-column: 5 / 7; }
-.skill:nth-child(4) { grid-column: 2 / 4; }
-.skill:nth-child(5) { grid-column: 4 / 6; }
-.skill:nth-child(6) { grid-column: 6 / 8; }
-.skill:nth-child(7) { grid-column: 3 / 5; }
-
-.brick {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  width: 100%;
-  height: 100%;
-  min-height: 6.5rem;
-  padding: 1rem 1.1rem;
-  text-align: left;
-  font: inherit;
-  color: var(--ink);
-  cursor: pointer;
-  border: 0;
-  border-radius: 10px;
-  background: linear-gradient(170deg, #f6fcff 0%, #d4eefa 55%, #a7d3ea 100%);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), inset 0 -4px 0 rgba(23, 80, 122, 0.22), 0 12px 24px -16px rgba(0, 0, 0, 0.8);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.brick:hover { transform: translateY(-2px); }
-
-.brick[aria-expanded='true'] {
-  background: linear-gradient(170deg, #ffffff 0%, #dffbf4 55%, #9fe9d8 100%);
-  box-shadow: inset 0 2px 0 #fff, inset 0 -4px 0 rgba(10, 90, 80, 0.25), 0 0 0 2px var(--aurora), 0 0 34px -6px rgba(115, 245, 217, 0.7);
-}
-
-.brick-name { font-family: var(--display); font-weight: 500; font-size: 0.98rem; letter-spacing: -0.01em; }
-.brick-line { font-size: 0.92rem; line-height: 1.4; color: #1d4560; }
-
-.detail {
-  min-height: 9.5rem;
-  border-radius: 16px;
-  padding: 1.5rem 1.6rem;
-  background: rgba(11, 34, 54, 0.6);
-  box-shadow: inset 0 0 0 1px rgba(115, 245, 217, 0.28);
-  backdrop-filter: blur(8px);
-}
-
-.detail-body p { margin: 0.6rem 0 0.9rem; max-width: var(--measure); color: rgba(234, 247, 255, 0.82); }
 
 /* A run you can check */
 .proof img {
@@ -349,19 +294,12 @@ footer {
 
 /* ---------------------------------------------------------------- small screens */
 
-@media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; }
-  .igloo { max-width: 30rem; justify-self: center; }
-  .rule-list { grid-template-columns: 1fr; }
-  .rule + .rule { border-left: 0; border-top: 1px solid rgba(169, 220, 243, 0.18); }
-  .bricks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .skill:nth-child(n) { grid-column: auto; }
-  .skill:nth-child(7) { grid-column: 1 / 3; }
+@media (max-width: 700px) {
+  .index { justify-content: flex-start; }
+  .igloo { width: 118%; margin-left: -9%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before, .igloo .block, .igloo .tunnel { animation: none; }
-  .igloo .mortar { animation: none; fill: #8ec3e0; }
-  .brick { transition: none; }
-  .brick:hover { transform: none; }
+  body::before { animation: none; }
+  .igloo .skill .face { transition: none; }
 }
