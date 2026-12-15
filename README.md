@@ -134,8 +134,8 @@ meant for the moment before a project's next level, not for every week.
 
 Most skills are plain instructions and need nothing. print-coupons runs a
 small Python tool through [uv](https://docs.astral.sh/uv/) (or any Python
-with trimesh and manifold3d). evolve runs its driver through uv too (or any
-Python with pillow). encounter's helpers need bash, Node or Go,
+with trimesh and manifold3d). evolve needs Go 1.24 or later: the problem
+is a small Go program built on its package. encounter's helpers need bash, Node or Go,
 whichever you use. guard-project's drop-in files need bash and git (jq
 if you have it).
 
