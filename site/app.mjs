@@ -75,7 +75,7 @@ const STEPS = [
     p('Making it into something that lasts takes know-how. That is what is here: three rules your agent follows in every session, and a skill for each hard part of making things.')
   ),
   Section('rules', 'waver',
-    h2('Three rules, every session'),
+    h2('Four rules, every session'),
     p('They load when a session starts and shape how your agent works, whatever the job:'),
     ul({ class: 'rules' }, ...RULES.map(r => li(Tool(r.name, r.file), span(r.line))))
   ),

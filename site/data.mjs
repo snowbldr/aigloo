@@ -21,6 +21,12 @@ export const RULES = [
     file: 'plugins/say-your-reading/RULE.md',
     line: 'Say how a vague word was read, then go.',
     more: 'Smooth, clean, better: say in one line how it was read and carry on. Ask one short question only when a wrong guess would be costly.'
+  },
+  {
+    name: 'project-guards',
+    file: 'plugins/project-guards/RULE.md',
+    line: 'Set every project up so it cannot quietly break itself.',
+    more: 'A gate on every commit, tests that cover access, no secrets in git, backups proven by a restore, worktree safety for many agents at once, and deploy gates. The guard-project skill brings a project up to it.'
   }
 ]
 
@@ -106,6 +112,17 @@ export const SKILLS = [
       'Every command is a spell, the machine answers as the Dungeon Master, and the real exit codes are the dice.'
     ],
     scene: 'snowfight'
+  },
+  {
+    name: 'guard-project',
+    line: 'Audits a project, then installs the gates, checks and backup alarm that keep many agents from quietly breaking it.',
+    more: 'Shows what is missing before it changes anything, proves each check green on the current tree before turning it on, and works in the project\'s own conventions.',
+    title: 'Guard the project',
+    pitch: [
+      'Every commit runs the tests it touches, secrets and banned characters never land, and no agent can stash, reset or skip the hooks.',
+      'The backup check stays loud at every session and commit until a restore is proven, or you tell it to hush.'
+    ],
+    scene: 'husky'
   }
 ]
 
@@ -114,5 +131,6 @@ export const INSTALL = [
   'claude plugin install aigloo@aigloo',
   'claude plugin install done-means@aigloo',
   'claude plugin install coding-laws@aigloo',
-  'claude plugin install say-your-reading@aigloo'
+  'claude plugin install say-your-reading@aigloo',
+  'claude plugin install project-guards@aigloo'
 ]

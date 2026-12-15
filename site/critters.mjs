@@ -158,6 +158,38 @@ export const snowflake = () => {
   return { el, play }
 }
 
+// ------------------------------------------------------------------ a husky on guard, barking now and then
+
+export const husky = () => {
+  const tail = box(path({ class: 'fox', d: 'M92 104 C 74 102 70 84 82 78 C 88 76 92 82 88 88 C 86 92 90 96 96 96 Z' }))
+  const head = box(g(
+    path({ class: 'fox', d: 'M134 96 C 134 80 146 72 158 76 L 172 84 C 174 88 170 92 164 92 L 158 94 C 152 102 140 104 134 100 Z' }),
+    polygon({ class: 'fox', points: '142,80 144,64 152,76' }), polygon({ class: 'fox', points: '150,77 156,63 160,79' }),
+    circle({ class: 'ink', cx: 156, cy: 82, r: 1.5 })
+  ))
+  const body = g(
+    tail,
+    path({ class: 'fox', d: 'M90 112 C 86 96 100 90 120 90 C 134 90 142 96 144 106 L 140 118 Z' }),
+    head,
+    ...[[94, 110], [106, 112], [126, 110], [136, 108]].map(([x, y]) => rect({ class: 'fox', x: x - 1, y: y - 4, width: 10, height: 140 - y, rx: 4 }))
+  )
+  const bark = [0, 1, 2].map(i => path({ class: 'crystal', d: `M${180 + i * 9} ${78 - i * 3}q5 6 0 12`, opacity: 0 }))
+  const el = frame('A husky standing guard, barking now and then', body, ...bark)
+  const play = async () => {
+    if (still()) return
+    for (;;) {
+      run(tail, [{ transform: 'rotate(0)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0)' }], { duration: 1400 })
+      await wait(1800)
+      for (let n = 0; n < 2; n++) {
+        run(head, [{ transform: 'rotate(0)' }, { transform: 'rotate(-7deg)' }, { transform: 'rotate(0)' }], { duration: 320 })
+        await Promise.all(bark.map((b, i) => b.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: 520, delay: i * 70 }).finished))
+      }
+      await wait(2600)
+    }
+  }
+  return { el, play }
+}
+
 // ------------------------------------------------------------------ an arctic fox, testing the snow
 
 export const fox = () => {
@@ -382,4 +414,4 @@ export const snowfight = () => {
   return { el, play }
 }
 
-export const SCENES = { snowman, waver, snowflake, fox, seal, bears, snowball, owl, snowfight }
+export const SCENES = { snowman, waver, snowflake, fox, seal, bears, snowball, owl, snowfight, husky }
