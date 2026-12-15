@@ -87,7 +87,6 @@ const Hero = () => header({ class: 'hero' },
   h1('Build something that won\'t melt.'),
   p({ class: 'lede' }, 'Everything you need is all around you. aigloo is the rules and skills for Claude Code that turn it into real things, in code, plastic, or anything you can imagine.'),
   p({ class: 'actions' },
-    a({ class: 'button', href: '#start' }, 'Start building'),
     a({ class: 'button quiet', href: REPO }, 'Source on GitHub')
   )
 )
@@ -133,6 +132,7 @@ const Inside = () => section({ class: 'inside', 'aria-labelledby': 'inside-h' },
 const Page = () => div({ class: 'page' },
   Hero(),
   main(Story(), Install(), Inside()),
+  a({ class: 'button quiet to-reference', href: '#start' }, 'Reference'),
   footer(p('MIT licensed. Built with ', a({ href: 'https://github.com/SRFNStack/fntags' }, 'fntags'), '. ', a({ href: REPO }, 'snowbldr/aigloo'), '.'))
 )
 
