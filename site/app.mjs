@@ -31,14 +31,34 @@ const Copy = (text, label) => {
 
 // The story: a scene beside each section, playing when it scrolls into
 // view. The skill sections come straight from SKILLS in data.mjs.
-const Section = (sceneName, ...body) => {
+const Section = (word, sceneName, ...body) => {
   const scene = (SCENES[sceneName] || SCENES.snowflake)()
-  const el = article({ class: 'step' }, div({ class: 'step-text' }, ...body), div({ class: 'step-scene' }, scene.el))
+  const ghost = span({ class: 'ghost', 'aria-hidden': 'true' }, word)
+  const text = div({ class: 'step-text' }, ...body)
+  const stage = div({ class: 'step-scene' }, scene.el)
+  const el = article({ class: 'step' }, ghost, text, stage)
   el.play = scene.play
+  el.drift = () => drift(el, ghost, text, stage)
   return el
 }
 
-const SkillSection = s => Section(s.scene,
+// Scroll-linked motion: the giant word slides across as the section passes,
+// and the text and scene meet in the middle as it comes into view. Only
+// where the browser has scroll timelines; elsewhere everything simply sits
+// in place.
+const drift = (el, ghost, text, stage) => {
+  if (typeof ViewTimeline === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const timeline = new ViewTimeline({ subject: el })
+  const flip = el.classList.contains('flip') ? -1 : 1
+  ghost.animate([{ transform: `translateX(${6 * flip}%)` }, { transform: `translateX(${-6 * flip}%)` }],
+    { timeline, rangeStart: 'cover 0%', rangeEnd: 'cover 100%', fill: 'both' })
+  const enter = (node, from) => node.animate([{ opacity: 0, transform: `translateX(${from}px)` }, { opacity: 1, transform: 'none' }],
+    { timeline, rangeStart: 'entry 10%', rangeEnd: 'entry 85%', fill: 'both', easing: 'cubic-bezier(.2,.7,.2,1)' })
+  enter(text, -24 * flip)
+  enter(stage, 24 * flip)
+}
+
+const SkillSection = s => Section(s.name, s.scene,
   Tool(s.name),
   h2(s.title),
   ...s.pitch.map(t => p(t)),
@@ -49,12 +69,12 @@ const SkillSection = s => Section(s.scene,
 )
 
 const STEPS = [
-  Section('snowman',
+  Section('everywhere', 'snowman',
     h2('Snow is everywhere'),
     p('Ask an AI for code, a part to print or a design, and you get it in seconds, as much as you like. Like snow, it is free and it is everywhere.'),
     p('Making it into something that lasts takes know-how. That is what is here: three rules your agent follows in every session, and a skill for each hard part of making things.')
   ),
-  Section('waver',
+  Section('rules', 'waver',
     h2('Three rules, every session'),
     p('They load when a session starts and shape how your agent works, whatever the job:'),
     ul({ class: 'rules' }, ...RULES.map(r => li(Tool(r.name, r.file), span(r.line))))
@@ -80,7 +100,7 @@ const Story = () => {
       e.target.play()
     }
   }, { threshold: 0.4 })
-  STEPS.forEach(s => seen.observe(s))
+  STEPS.forEach((s, i) => { if (i % 2) s.classList.add('flip'); seen.observe(s); s.drift() })
   return section({ class: 'story', 'aria-label': 'What aigloo helps with' }, ...STEPS)
 }
 

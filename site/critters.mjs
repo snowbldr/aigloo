@@ -7,7 +7,7 @@
 // skill's `scene` field in data.mjs. A skill without one gets `snowflake`.
 
 import {
-  circle, defs, ellipse, g, linearGradient, path, polygon, rect, stop, svg
+  circle, ellipse, g, path, polygon, rect, svg
 } from 'https://cdn.jsdelivr.net/npm/@srfnstack/fntags@1.4.1/src/svgelements.mjs'
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -20,16 +20,8 @@ const pivot = (el, origin) => { el.style.transformBox = 'view-box'; el.style.tra
 const run = (el, frames, opts) => still() ? null : el.animate(frames, opts)
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
 
-// Snow underfoot, fading out at its bottom edge.
-const fade = () => defs(linearGradient({ id: 'mound-fade', x1: 0, y1: 0, x2: 0, y2: 1 },
-  stop({ offset: '0', 'stop-color': '#eef7fc' }),
-  stop({ offset: '0.35', 'stop-color': '#cfe4f2', 'stop-opacity': '0.8' }),
-  stop({ offset: '1', 'stop-color': '#cfe4f2', 'stop-opacity': '0' })
-))
-
 const frame = (label, ...children) => svg({ class: 'critter', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': label },
-  fade(),
-  path({ class: 'mound', d: `M0 ${GROUND + 6} C 50 ${GROUND - 8} 110 ${GROUND - 4} 150 ${GROUND - 2} S 230 ${GROUND - 10} ${W} ${GROUND + 2} V ${H} H 0 Z` }),
+  path({ class: 'horizon', d: `M0 ${GROUND + 1} C 50 ${GROUND - 3} 110 ${GROUND - 1} 150 ${GROUND} S 230 ${GROUND - 3} ${W} ${GROUND + 1}` }),
   ...children
 )
 
@@ -113,28 +105,57 @@ export const waver = () => {
   return { el, play }
 }
 
-// ------------------------------------------------------------------ a snowflake
+// ------------------------------------------------------------------ a snowflake that keeps evolving
+
+// One arm of a flake, drawn upward from the centre: a spine and three pairs
+// of side branches. Every shape uses the same commands, so the browser can
+// morph one into the next.
+const CX = 130
+const CY = 78
+const armPath = f => {
+  const parts = [`M${CX} ${CY}V${(CY - f.len).toFixed(1)}`]
+  for (const b of f.branches) {
+    const y = CY - f.len * b.at
+    const dx = b.size * Math.sin(b.angle)
+    const dy = b.size * Math.cos(b.angle)
+    parts.push(`M${CX} ${y.toFixed(1)}l${(-dx).toFixed(1)} ${(-dy).toFixed(1)}M${CX} ${y.toFixed(1)}l${dx.toFixed(1)} ${(-dy).toFixed(1)}`)
+  }
+  return parts.join('')
+}
+
+const randomFlake = () => {
+  const at = [0.28 + Math.random() * 0.15, 0.5 + Math.random() * 0.15, 0.74 + Math.random() * 0.14]
+  return {
+    len: 34 + Math.random() * 22,
+    branches: at.map((a, i) => ({
+      at: a,
+      size: (4 + Math.random() * 16) * (1 - i * 0.22),
+      angle: (35 + Math.random() * 35) * Math.PI / 180
+    }))
+  }
+}
+
+const seedFlake = { len: 6, branches: [0.3, 0.6, 0.85].map(at => ({ at, size: 1, angle: 0.8 })) }
 
 export const snowflake = () => {
+  let shape = seedFlake
   const arms = []
-  for (let i = 0; i < 6; i++) {
-    const a = g({ transform: `rotate(${i * 60} 130 78)` },
-      path({ class: 'crystal', pathLength: 1, d: 'M130 78V26 M130 62l-10 -9 M130 62l10 -9 M130 46l-8 -7 M130 46l8 -7 M130 34l-5 -5 M130 34l5 -5' })
-    )
-    arms.push(a)
-  }
-  const core = box(circle({ class: 'crystal-core', cx: 130, cy: 78, r: 6 }))
-  const spin = pivot(g(...arms, core), '130px 78px')
-  const el = frame('A snowflake growing its six arms', spin)
+  for (let i = 0; i < 6; i++) arms.push(path({ class: 'crystal', d: armPath(shape), transform: `rotate(${i * 60} ${CX} ${CY})` }))
+  const core = box(polygon({ class: 'crystal-core', points: [0, 1, 2, 3, 4, 5].map(k => `${(CX + 6 * Math.sin(k * Math.PI / 3)).toFixed(1)},${(CY - 6 * Math.cos(k * Math.PI / 3)).toFixed(1)}`).join(' ') }))
+  const spin = pivot(g(...arms, core), `${CX}px ${CY}px`)
+  const el = frame('A snowflake that keeps changing shape, one generation after another', spin)
+  const morphTo = next => Promise.all(arms.map(a => {
+    const anim = a.animate([{ d: `path("${armPath(shape)}")` }, { d: `path("${armPath(next)}")` }],
+      { duration: 1500, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' })
+    return anim.finished.then(() => { a.setAttribute('d', armPath(next)); anim.cancel() })
+  })).then(() => { shape = next })
   const play = async () => {
-    const lines = arms.map(a => a.firstChild)
-    if (still()) return
-    lines.forEach(l => { l.style.strokeDasharray = 1; l.style.strokeDashoffset = 1 })
-    run(core, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 400, easing: 'ease-out', fill: 'backwards' })
-    await Promise.all(lines.map((l, i) => l.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
-      { duration: 1400, delay: 200 + i * 90, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'forwards' }).finished))
-    lines.forEach(l => { l.style.strokeDashoffset = 0 })
-    run(spin, [{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 40000, iterations: Infinity })
+    if (still()) { const f = randomFlake(); arms.forEach(a => a.setAttribute('d', armPath(f))); return }
+    run(spin, [{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 60000, iterations: Infinity })
+    for (;;) {
+      await morphTo(randomFlake())
+      await wait(1400)
+    }
   }
   return { el, play }
 }
@@ -272,8 +293,7 @@ export const snowball = () => {
   const roller = g(ball)
   const fx = g()
   const el = svg({ class: 'critter', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'A snowball rolling downhill and growing' },
-    fade(),
-    path({ class: 'mound', d: `M0 40 C 60 46 150 110 ${W} 128 V ${H} H 0 Z` }),
+    path({ class: 'horizon', d: `M0 40 C 60 46 150 110 ${W} 128` }),
     roller, fx
   )
   const play = async () => {
