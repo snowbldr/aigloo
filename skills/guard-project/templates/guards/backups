@@ -1,0 +1,23 @@
+# What this project keeps that cannot be recreated, and how to prove it is
+# backed up. Read by .guards/backup-check.sh. Fill it in with the owner; until
+# it is filled in and proven, the check stays loud.
+#
+# data:   one line per store that cannot be recreated (database, uploads,
+#         a bucket, a config only one machine has). Say what is in it.
+# where:  where its backups go, and what takes them (a schedule, a sidecar).
+# newest: a command that prints the time of the newest good backup, as epoch
+#         seconds or ISO 8601, and exits non-zero when it cannot tell. It
+#         must be read-only and fast. Leave it out only when nothing can be
+#         queried; then confirm --manual must be repeated within the limit.
+# max_age_hours:      the newest backup may be this old (default 36: one
+#                     missed nightly is caught the same day)
+# drill_max_age_days: a restore must have been drilled this recently
+#                     (default 90)
+# recheck_hours:      on one machine, a passing proof is reused this long
+#                     before the command runs again (default 6)
+#
+# data: postgres, every account and order
+# where: nightly base backup and continuous WAL to an object store bucket
+# newest: ./scripts/newest-backup.sh
+# max_age_hours: 36
+# drill_max_age_days: 90

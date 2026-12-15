@@ -1,0 +1,5 @@
+# Commands this project reserves for the owner. extended-regex<TAB>reason.
+# Examples; keep the ones that fit.
+# deploy\.sh	deploys need the owner's word
+# git[^;&|]*[[:space:]]push[^;&|]*[[:space:]](origin[[:space:]]+)?main	agents work on branches; the owner merges to main
+# psql[^;&|]*prod	no hand edits to the production database

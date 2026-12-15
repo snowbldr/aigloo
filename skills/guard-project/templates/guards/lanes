@@ -1,0 +1,29 @@
+# The gate's lanes. pre-commit.sh, pre-push.sh and CI all read this file, so
+# a check is listed once. Write the project's real commands here, and turn a
+# lane on only after it has passed on the current tree.
+#
+# Lane lines:   name | dir | paths | lock | command
+#   dir      where the command runs, relative to the repository root
+#   paths    comma separated globs; * crosses folders (api/* is all of api)
+#   lock     "lock" when the lane uses something it cannot isolate per
+#            checkout (a fixed port, a device); anything else for none
+#   command  run with bash; GUARD_SLUG and GUARD_PORT_SEED are set so tests
+#            can name their own database and ports per checkout
+#
+# skip:    globs that are docs and load into nothing; alone they run no lane
+# always:  runs on every commit, docs too, and blocks when it fails
+# notice:  runs on every commit, shows its output, never blocks
+# borrow:  folders a fresh worktree links from the main checkout
+# push:    runs before every push (the steel thread, the slow suites)
+
+skip: *.md, docs/*
+always: .guards/secret-scan.sh
+always: .guards/style-bans.sh
+always: .guards/ledger-check.sh
+notice: .guards/backup-check.sh hook
+
+# Examples; replace with the project's own.
+# go   | .   | *.go, go.mod, go.sum      | -    | test -z "$(gofmt -l .)" && go vet ./... && go test ./...
+# api  | api | api/*                      | lock | npm run lint && npm test
+# ui   | ui  | ui/*                       | -    | npm run lint && npm test && npm run build
+# push: npm run test:e2e

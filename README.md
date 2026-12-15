@@ -8,7 +8,8 @@ Pronounced "igloo": AI glue. Rules every session of your agent follows
 (finish what was asked and prove it, build things that survive a crash
 and a rerun, ask only when a guess would be costly), and skills for the
 hard parts of making things: auditing a whole project and fixing what it
-finds, optimizing without fooling yourself, searching for a design nobody
+finds, guarding a project so many agents cannot break it, optimizing
+without fooling yourself, searching for a design nobody
 has drawn yet, proving fits with small test prints before a long print,
 finding out why a print failed, and researching the rules that bind what
 you make and sell.
@@ -25,9 +26,10 @@ claude plugin install aigloo@aigloo
 claude plugin install done-means@aigloo
 claude plugin install coding-laws@aigloo
 claude plugin install say-your-reading@aigloo
+claude plugin install project-guards@aigloo
 ```
 
-Installing `aigloo` adds every skill; the other three add the rules, which
+Installing `aigloo` adds every skill; the other four add the rules, which
 apply to every session from then on. Start a new session and work as
 usual. Each piece is described below, so you can take only the ones you
 want.
@@ -46,6 +48,7 @@ any agent that reads the same format.
 | [before-optimizing](skills/before-optimizing/SKILL.md) | Makes something faster or cheaper without fooling yourself: say what better means and guard the number against gaming, find the one constraint by measurement, try the cheapest lever first, compare alternated runs against a bar set in advance, and stop when the constraint moves. Built on Goldratt, Gregg's USE method, Amdahl, Little, Kingman and Goodhart. |
 | [grounded-research](skills/grounded-research/SKILL.md) | Researches the rules that bind you (laws, regulations, platform terms, licences, contracts) from the actual text: every statement cites the text on file with its section and the date read, or is marked from memory and never acted on. Writes the case against before a position, keeps decision records, and drafts one question at a time for a professional. Not legal advice. |
 | [evolve](skills/evolve/SKILL.md) | Runs an evolutionary search on a design or optimisation problem. It interviews you until the problem can be modelled, sorts real limits from assumptions, proves the score on designs you already know, then searches in one-minute runs whose results you judge before anything long starts. After every run it sends you a review packet: the result in the form you judge it by (pictures for shapes and layouts, the key numbers for parameters or schedules), problems it found on its own with the evidence, and the rules in force. Ships a driver (natural-law randomness, logged stall breakers, sprints that seed long runs, finer-model rescoring, a rough search then refinement pass), a catalogue of techniques, a list of mistakes to avoid and a worked example. |
+| [guard-project](skills/guard-project/SKILL.md) | Audits a project against the project-guards rule, shows you what is missing, then installs it in the project's own conventions, proving each check green on the current tree before turning it on. A commit gate that runs test lanes by the paths staged (safe across worktrees, each checkout on its own test database and ports), a steel thread before every push, secret and style-ban scans on the lines a commit adds, a feature ledger, access test rules, a Claude Code hook that refuses `--no-verify`, force push, stash, reset and `add -A`, and a backup check that stays loud at every session and commit until backups are proven and a restore drilled, or you force it quiet. Ships the drop-in files. |
 
 ## Rules
 
@@ -58,6 +61,7 @@ loads only when the agent thinks it fits.
 | [say-your-reading](plugins/say-your-reading/RULE.md) | For requests that can be read more than one way. Say in one line how you read a word like smooth, clean or better, and go ahead; ask one short question only when you truly cannot tell which reading is meant and a wrong guess would be costly (a long run, something that cannot be undone, something about to be printed or bought). Settle small details yourself and never add what was not asked for. |
 | [done-means](plugins/done-means/RULE.md) | For finishing work. Write the done condition before the work, as an outcome you could observe. Shortcuts in how, never in what: a requirement left out is not done. A claim of done carries its evidence, requirement by requirement. Stop the line on a defect instead of shipping around it. Answer first. Drawn from Lamport, Simon, Feynman, Toyota and Minto. |
 | [coding-laws](plugins/coding-laws/RULE.md) | Nine laws for code an agent writes: run twice and die midway, a test can fail, reproduce before fixing, a mistake seen twice becomes a guard, one writer and one way, a shortcut names its limit, a number is checked before it is trusted, no cap before an issue, and reliability before speed. [Where each one comes from](plugins/coding-laws/HISTORY.md). |
+| [project-guards](plugins/project-guards/RULE.md) | How every project is set up so many agents at once cannot quietly break it: a gate on every commit, tests that cover access, no secrets in git, data that is backed up and proven by a restore, a backup check only the owner may silence, worktree safety (add by name, never stash or reset over others' work, no force push) and deploy gates. The guard-project skill brings a project up to it. |
 
 Each rule is its own plugin, so take only the ones you want. Install one
 for every project with the second line, or for one project with the last
@@ -132,7 +136,8 @@ Most skills are plain instructions and need nothing. print-coupons runs a
 small Python tool through [uv](https://docs.astral.sh/uv/) (or any Python
 with trimesh and manifold3d). evolve runs its driver through uv too (or any
 Python with pillow). encounter's helpers need bash, Node or Go,
-whichever you use.
+whichever you use. guard-project's drop-in files need bash and git (jq
+if you have it).
 
 ## License
 

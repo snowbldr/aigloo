@@ -1,0 +1,3 @@
+# pattern<TAB>why. \xHH escapes are decoded, so a banned character need
+# not appear in this file. Examples; keep the ones the project wants.
+\xe2\x80\x94	no em dash: use a comma, colon, period or parentheses

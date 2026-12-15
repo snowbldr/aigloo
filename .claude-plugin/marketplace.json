@@ -26,6 +26,11 @@
       "name": "coding-laws",
       "source": "./plugins/coding-laws",
       "description": "Always-on coding laws: run twice and die midway, tests that can fail, a mistake seen twice becomes a guard, one writer one way, numbers checked before trusted, no cap before an issue."
+    },
+    {
+      "name": "project-guards",
+      "source": "./plugins/project-guards",
+      "description": "An always-on rule for how every project is set up so many agents cannot quietly break it: gated commits by lane, a steel thread, secret and access checks, a backup check that stays loud until proven or forced quiet by the owner, worktree safety and deploy gates."
     }
   ]
 }
