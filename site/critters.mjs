@@ -48,9 +48,8 @@ export const snowman = () => {
     box(g(circle({ class: 'snow', cx: 130, cy: 112, r: 28 }), path({ class: 'snow-shade', d: 'M104 118a28 28 0 0 0 52 0a30 26 0 0 1 -52 0Z' }))),
     box(g(circle({ class: 'snow', cx: 130, cy: 72, r: 20 }), path({ class: 'snow-shade', d: 'M111 77a20 20 0 0 0 38 0a22 18 0 0 1 -38 0Z' }))),
     box(g(circle({ class: 'snow', cx: 130, cy: 42, r: 14 }),
-      circle({ class: 'ink', cx: 125, cy: 39, r: 1.8 }), circle({ class: 'ink', cx: 135, cy: 39, r: 1.8 }),
-      polygon({ class: 'carrot', points: '130,43 146,46 130,48' }),
-      path({ class: 'ink-line', d: 'M124 50q6 4 12 0' })))
+      circle({ class: 'ink', cx: 125, cy: 39, r: 1.3 }), circle({ class: 'ink', cx: 135, cy: 39, r: 1.3 }),
+      polygon({ class: 'carrot', points: '130,43 146,46 130,48' })))
   ]
   const arms = g({ class: 'stick' }, path({ d: 'M112 70l-26 -14m10 5l-4 -9' }), path({ d: 'M148 70l26 -16m-10 6l5 -9' }))
   const scarf = path({ class: 'scarf', d: 'M117 55q13 6 26 0l1 6q-14 6 -28 0Z M138 59l5 16l-6 1l-3 -15Z' })
@@ -91,7 +90,6 @@ export const waver = () => {
     circle({ class: 'parka', cx: 131, cy: 58, r: 17 }),
     ellipse({ class: 'face', cx: 131, cy: 60, rx: 11, ry: 12 }),
     circle({ class: 'ink', cx: 127, cy: 58, r: 1.5 }), circle({ class: 'ink', cx: 135, cy: 58, r: 1.5 }),
-    path({ class: 'ink-line', d: 'M127 64q4 3 8 0' }),
     circle({ class: 'cheek', cx: 124, cy: 63, r: 2.3 }), circle({ class: 'cheek', cx: 138, cy: 63, r: 2.3 })
   )
   const wave = () => run(arm, [
@@ -288,7 +286,7 @@ export const snowball = () => {
   const ball = g(
     circle({ class: 'snow', cx: 0, cy: 0, r: 10 }),
     path({ class: 'snow-shade', d: 'M-9 3a10 10 0 0 0 18 0a10 8 0 0 1 -18 0Z' }),
-    circle({ class: 'speck', cx: -3, cy: -4, r: 1.4 }), circle({ class: 'speck', cx: 4, cy: 2, r: 1.1 }), circle({ class: 'speck', cx: 1, cy: -7, r: 0.9 })
+    path({ class: 'ink-line', d: 'M-6 3a7 7 0 0 1 3 -9' })
   )
   const roller = g(ball)
   const fx = g()
