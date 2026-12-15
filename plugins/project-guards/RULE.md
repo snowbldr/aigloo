@@ -4,7 +4,7 @@ Many agents change a project at once, and each one is sure of its change.
 These rules make the project catch what they get wrong. They bind every
 project you work in. Where a project's own rules disagree, its rules win,
 but never by turning a guard off. To bring a project up to this rule, use
-the guard-project skill.
+the harden-project skill.
 
 ## Testing
 

@@ -1,9 +1,9 @@
 ---
-name: guard-project
+name: harden-project
 description: Audit a project against the project-guards rule, report what is missing, then install it in the project's own language and conventions without breaking anything that works. Installs a commit gate that runs test lanes by path (worktree safe, shared hooks, per-checkout test resources, locks), a pre-push steel thread, secret and style-ban scans on added lines, a feature ledger check, access test rules, an agent guard hook that refuses --no-verify, force push, stash, reset and add -A, an agent rules file, and a backup check that stays loud at every session and commit until backups are proven and a restore drilled, or the owner forces it quiet. Use when the user asks to guard, harden or set up a project for many agents, add pre-commit hooks or test gates, make sure backups are really happening, or start a new project the safe way.
 ---
 
-# guard-project
+# harden-project
 
 Brings a project up to the project-guards rule: a gate on every commit,
 tests that cover access, no secrets in git, data that is backed up and

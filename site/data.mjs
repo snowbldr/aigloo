@@ -26,7 +26,7 @@ export const RULES = [
     name: 'project-guards',
     file: 'plugins/project-guards/RULE.md',
     line: 'Set every project up so it cannot quietly break itself.',
-    more: 'A gate on every commit, tests that cover access, no secrets in git, backups proven by a restore, worktree safety for many agents at once, and deploy gates. The guard-project skill brings a project up to it.'
+    more: 'A gate on every commit, tests that cover access, no secrets in git, backups proven by a restore, worktree safety for many agents at once, and deploy gates. The harden-project skill brings a project up to it.'
   }
 ]
 
@@ -114,10 +114,10 @@ export const SKILLS = [
     scene: 'snowfight'
   },
   {
-    name: 'guard-project',
+    name: 'harden-project',
     line: 'Audits a project, then installs the gates, checks and backup alarm that keep many agents from quietly breaking it.',
     more: 'Shows what is missing before it changes anything, proves each check green on the current tree before turning it on, and works in the project\'s own conventions.',
-    title: 'Guard the project',
+    title: 'Harden the project',
     pitch: [
       'Every commit runs the tests it touches, secrets and banned characters never land, and no agent can stash, reset or skip the hooks.',
       'The backup check stays loud at every session and commit until a restore is proven, or you tell it to hush.'
