@@ -1,8 +1,8 @@
 # aigloo
 
-Build anything with AI, even an igloo.
+Build something that won't melt.
 
-Snow is everywhere, building something that lasts is the challenge.
+You're knee-deep in everything you need.
 
 Pronounced "igloo": AI glue. Rules every session of your agent follows
 (finish what was asked and prove it, build things that survive a crash
