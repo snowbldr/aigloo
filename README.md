@@ -13,7 +13,7 @@ has drawn yet, proving fits with small test prints before a long print,
 finding out why a print failed, and researching the rules that bind what
 you make and sell.
 
-All of it was built from runs that actually worked.
+All of it was written with Claude, from runs that actually worked.
 
 ## Quick start
 
