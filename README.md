@@ -1,7 +1,8 @@
 # aigloo
 
-aIgloo keeps you warm even in the most challenging environments and helps
-you bring your creations into the world.
+Build anything with AI, even an igloo.
+
+Snow is everywhere, building something that lasts is the challenge.
 
 Pronounced "igloo": AI glue. Rules every session of your agent follows
 (finish what was asked and prove it, build things that survive a crash
