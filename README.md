@@ -1,7 +1,31 @@
 # aigloo
 
-Pronounced "igloo". AI glue: skills that help coding agents do better work,
-built from runs that actually worked.
+Pronounced "igloo". AI glue: plug it into your coding agent and get better
+software.
+
+Rules that every session follows (finish what was asked and prove it, code
+that survives a crash and a rerun, ask only when a guess would be costly),
+and skills for the jobs agents usually fumble: auditing a whole project,
+optimizing without fooling yourself, researching the rules that bind you,
+searching for a design, and proving a 3D print before you spend hours on
+it. All of it was built from runs that actually worked.
+
+## Quick start
+
+In Claude Code:
+
+```bash
+claude plugin marketplace add snowbldr/aigloo
+claude plugin install aigloo@aigloo
+claude plugin install done-means@aigloo
+claude plugin install coding-laws@aigloo
+claude plugin install say-your-reading@aigloo
+```
+
+Installing `aigloo` adds every skill; the other three add the rules, which
+apply to every session from then on. Start a new session and work as
+usual. Each piece is described below, so you can take only the ones you
+want.
 
 Each skill is a plain `SKILL.md` folder, so it works in Claude Code and in
 any agent that reads the same format.
