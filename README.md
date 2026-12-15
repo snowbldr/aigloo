@@ -1,19 +1,16 @@
 # aigloo
 
-Pronounced "igloo". AI glue: plug it into your coding agent and get better
-software, and help with the realities of turning your ideas into real
-things.
+aIgloo keeps you warm even in the most challenging environments and helps
+you bring your creations into the world.
 
-For the software: rules that every session follows (finish what was asked
-and prove it, code that survives a crash and a rerun, ask only when a
-guess would be costly), a whole-project audit that fixes what it finds,
-and a way to optimize without fooling yourself.
-
-For the ideas: searching for a design nobody has drawn yet (evolve),
-proving fits and overhangs with small test prints before a long print
-(print-coupons), finding out why a print failed (print-debug), and
-researching the rules that bind what you make and sell
-(grounded-research).
+Pronounced "igloo": AI glue. Rules every session of your agent follows
+(finish what was asked and prove it, build things that survive a crash
+and a rerun, ask only when a guess would be costly), and skills for the
+hard parts of making things: auditing a whole project and fixing what it
+finds, optimizing without fooling yourself, searching for a design nobody
+has drawn yet, proving fits with small test prints before a long print,
+finding out why a print failed, and researching the rules that bind what
+you make and sell.
 
 All of it was built from runs that actually worked.
 
