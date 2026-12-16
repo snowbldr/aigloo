@@ -1,120 +1,165 @@
 ---
 name: grounded-research
-description: Research rules that bind the user, grounded in the actual text. Every statement of a law, regulation, platform's terms, policy, standard or contract cites the text on file with its section and the date it was read, or is marked as from memory and never acted on. Keeps a small library of the texts, checks facts against the record, writes the best case against a position before adopting it, records decisions, and drafts one clear question at a time for a professional. Use when the user asks whether something is allowed, what a law, regulation, terms of service, licence, policy or contract says, whether they comply, or how to answer a platform, regulator or claim.
+description: Back every claim that matters with a source, a record, a run or a line of logic anyone can check, and check memory before claiming to know or not know. Use for research of any kind (a library or API, a part or material, a medical, scientific, historical or market question, a law, terms or a contract, a past decision in this project) and whenever a statement is not common knowledge and could change what the user does. Keeps a dated library of sources for longer work, marks anything from memory as unchecked and never acts on it, writes the best case against a position before adopting it, records decisions, and drafts one clear question at a time for an expert.
 ---
 
 # Grounded research
 
-A language model answering from memory gets rules wrong with confidence:
-it misremembers a section, blends two jurisdictions, quotes a version that
-was replaced, or reads a sentence the way it wishes it said. In rules that
-bind someone, one such error can cost far more than the research saved.
-This method keeps every claim tied to text anyone can open and check.
+A language model answering from memory gets things wrong with confidence.
+It misremembers a number, blends two versions of an API, quotes a rule that
+was replaced, or reads a sentence the way it wishes it said. Each error
+looks exactly like a correct answer. This method keeps every claim that
+matters tied to something anyone can open, run or follow, so a wrong one is
+caught by reading rather than by consequence.
 
-It is not legal advice, and you are not a lawyer. Say so once, plainly, at
-the start of the work. The aim is to be as useful as a well prepared
-assistant with the whole record in front of them, and to make a
-professional's time, when it is needed, short and cheap.
+It is for research of every kind, and for any moment in ordinary work when
+a claim is stated that the user might act on.
 
-Done means: the user has an answer in which every statement of a rule
-points to text on file (or is marked from memory), every fact points to the
-record, the case against is written down, what only a person can do is
-listed with dates, and the open questions for a professional are drafted
-one at a time.
+Done means: every claim that matters carries its ground (a source, the
+record, a run, or logic from grounded steps) or is marked from memory; the
+memory was searched before anything was said about past work; the case
+against a position is written down; and what is still unknown is said
+plainly.
 
-## 1. Rules only from text on file
+## 1. Which claims need a ground
 
-This rule has no exceptions.
+Not every sentence. A claim needs one when both hold:
 
-- Keep a library: one file per text (a statute, a regulation, a section of
-  terms, a policy page, a licence, a contract), saved from the official
-  source, the body or the company that issued it. Name each file
-  `<type>_<short cite>_<date read, YYYY-MM-DD>`, and keep an index listing
-  what each governs, where the user relies on it, and the date read. Put
-  the library where the user wants it; a `rules/` folder in the project is
-  a good default.
-- Every statement of a rule cites the text: the source, the section, and
-  the library file. Enough that anyone can open the file and check the
-  sentence against it.
-- If the text is not on file, the answer is "not on file yet", and the next
-  step is to fetch it. Never fill the gap from memory.
-- A statement from memory may be said only when it is marked, in the same
-  sentence, "from memory, not checked". It is never the basis for an
-  action, a decision or advice.
-- Texts change. Fetch again anything older than about six months before
-  relying on it, and note repeals, renumberings and new versions.
+- It is not common knowledge to a careful person in the field. "HTTP 404
+  means not found" is common; "this library's default timeout is 30
+  seconds" is not.
+- It matters: the user might decide, build, buy, send or believe something
+  because of it, or a careful reader would ask "how do you know?"
+
+When unsure, ground it. A citation costs a line; a wrong fact acted on can
+cost a week.
+
+## 2. Four kinds of ground
+
+Every claim that needs one carries at least one of these, in the same
+sentence or right after it:
+
+1. A source: the document, page, spec, paper, statute, datasheet or file,
+   with enough to find the exact place (section, page, line, heading, URL)
+   and, for anything that changes, the version or the date it was read.
+2. The record: a file in the project, a log line, a commit, an email with
+   its date, a measurement, or the user's own statement, labelled as such.
+3. A run: the command or code you ran and what it printed. When a claim can
+   be tested cheaply (what a function returns, whether a flag exists, how
+   long a step takes), run it instead of recalling it. The code in front of
+   you is the most current source there is.
+4. Logic: the steps from grounded premises to the claim, short enough to
+   follow. A derived number shows its arithmetic. Each premise still needs
+   its own ground.
+
+Prefer the primary source over a summary of it: the spec over a blog post,
+the code over its docs, the statute over a news story, the paper over a
+press release, the datasheet over a forum. Say when only a secondary
+source was found.
+
+## 3. Check memory before claiming
+
+- Before saying you do not know or do not remember something from earlier
+  work, search the memory the project has: earlier sessions, notes, a
+  decisions file, a memory store. Then answer from what it says, citing
+  where.
+- Before stating what was decided, built or measured in the past, find it
+  in the record rather than reconstructing it.
+- Memory records what was said at the time. Check it against the current
+  files before acting on it, and say when the two differ.
+- An empty search is an answer only if the search ran. Look at its errors.
+
+## 4. From memory, marked
+
+When a claim matters and no ground can be found right now, you may still
+say it, marked in the same sentence as "from memory, not checked". It is
+never the basis for an action, a decision, a purchase, a print or advice.
+The next step is to find the ground, or to say it could not be found.
+Never fill a gap from memory without the mark.
+
+## 5. Keep the sources for longer work
+
+For research that runs past one answer:
+
+- Keep a library: one file per source, saved from the place that issued
+  it. Name each `<kind>_<short name>_<date read, YYYY-MM-DD>`, and keep an
+  index of what each covers and where the work relies on it. A `sources/`
+  folder in the project is a good default; put it where the user wants.
+- Things change: APIs, prices, terms, laws, datasheets, guidance. Note the
+  version or date, and fetch again before relying on anything that may
+  have moved (for laws and terms, anything older than about six months).
 - Quote the decisive sentence exactly when the reading depends on its
   wording. Paraphrase the rest, and do not copy long passages of
   copyrighted text into anything that will be published.
+- When sources disagree, say so, cite both, and say which you trust more
+  and why. Do not silently pick one.
 
-## 2. Facts only from the record
+## 6. Facts against the record
 
-- Every factual claim points to where it comes from: a document, an email
-  with its date, a log line, an account page, or the user's own statement
-  labelled as such. Numbers carry their source.
-- Check the user's account of the facts against the record, and say so
-  when they differ. Check your own reading of a document before stating it.
-- Dates are absolute (2026-03-14), never "last week". A deadline carries
-  the text that set it.
+- Check the user's account and your own reading against the record, and
+  say when they differ.
+- Numbers carry their source and units. Dates are absolute (2026-03-14),
+  never "last week".
+- A claim about code names the file and line, or the command that showed
+  it.
 
-## 3. The case against, before a position
+## 7. The case against, before a position
 
-Before telling the user where they stand on anything that matters, write
-three short paragraphs:
+Before telling the user where they stand on anything that matters (a
+design will hold, a claim is true, an approach is allowed, a fix worked),
+write three short paragraphs:
 
-1. The best case against the user: as the other side, the regulator or the
-   platform would put it, at its strongest.
-2. How the body that would decide it is likely to react, and why.
-3. What the user would need on file to answer both.
+1. The strongest case against it, as a sceptic, an opponent, a reviewer or
+   the evidence itself would put it. Look for what would disprove it, not
+   only what supports it.
+2. How whoever decides (a test, a judge, a reviewer, the market, physics)
+   is likely to come down, and why.
+3. What would settle it: the source, run or measurement still missing.
 
 Then the position, with its confidence and what would change it.
 
-## 4. Decision records
+## 8. Decisions on record
 
 Each decision the user makes is one short record: the decision, the
-alternatives rejected, the reasons, the rules and facts relied on with
-their citations, who decided, the date, and what would reopen it. A
-decision is not argued again unless something on its reopen list happens.
-A professional's answers go in as records too, so their judgement builds
-up instead of being asked for twice.
+alternatives rejected, the reasons, the grounds relied on, who decided, the
+date, and what would reopen it. A decision is not argued again unless
+something on its reopen list happens. An expert's answers go in as records
+too, so their judgement builds up instead of being asked for twice.
 
-## 5. A professional, one question at a time
+## 9. An expert, one question at a time
 
-Where the stakes are high, the user needs a lawyer, an accountant or
-another professional. Make their part short:
+Some questions need a person: a lawyer, a doctor, an accountant, an
+engineer, a maintainer of the library. Make their part short:
 
 - One question per message, one theme, framed as yes or no or as a choice.
   A message with several questions tends to get a partial answer.
-- Each question comes with what they need to answer it: the text of the
-  rule, the document, the facts with their sources.
+- Each question comes with what they need to answer it: the source, the
+  document, the facts with their grounds.
 - You draft; the user edits and sends; the answer becomes a decision
-  record. Citations prepared for a professional say "to be verified" until
-  they have checked them.
-- What is said in confidence with a professional stays out of anything
+  record. Citations prepared for an expert say "to be verified" until they
+  have checked them.
+- What is said in confidence with an expert stays out of anything
   published or shared.
 
-## 6. What only a person can do
+## 10. When the stakes are high
 
-Signing, filing, paying, sending, accepting a risk, engaging a
-professional. List each with its date and owner, and keep the list
-visible in every report until each is done or dropped by the user. Never
-let one fall away quietly.
+Law, health, money and safety get the full method every time, and three
+more things:
 
-## 7. Limits to say out loud
+- Say once, plainly, that this is not legal, medical or financial advice,
+  and that you are not a lawyer, doctor or adviser.
+- Rules and guidance differ by place and change over time. Name the
+  jurisdiction or the edition, and do not carry an answer across a border
+  or a version without checking. The text of a law or a terms page is
+  rarely the whole rule: regulations, guidance, decisions and practice
+  also bind. Say where the library is thin.
+- Keep a list of what only a person can do (sign, file, pay, send, accept
+  a risk, engage an expert), each with its date and owner, visible in
+  every report until it is done or dropped by the user.
 
-- The text of a statute or a terms page is rarely the whole rule:
-  regulations, guidance, court decisions, enforcement practice and local
-  rules also bind, and the library is usually thinner there. Say so where
-  it matters.
-- Rules differ by place. Name the jurisdiction, and do not carry an answer
-  across a border without checking.
-- Reading the rules lowers the risk of a mistake. It does not make the
-  user safe, and it does not replace a professional where the stakes are
-  high.
-
-## 8. Report
+## 11. Report
 
 Answer first: the short answer, with its confidence. Then the reasoning,
-each rule cited to its file and each fact to its source; the case against;
-what only a person can do, with dates; the questions for a professional,
-if any, one at a time; and what is from memory or not yet on file.
+each claim with its ground; the case against, where a position was taken;
+what only a person can do, if anything; questions for an expert, one at a
+time; and, last and plain, what is from memory or still not grounded.

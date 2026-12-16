@@ -84,22 +84,22 @@ export const SKILLS = [
     scene: 'bears'
   },
   {
-    name: 'before-optimizing',
-    line: 'Make it faster without fooling yourself.',
-    more: 'Name the one constraint, measure it, guard the number against gaming, compare alternated runs against a bar set in advance, and stop when the constraint moves.',
+    name: 'optimize',
+    line: 'Make it faster, for real.',
+    more: 'Say what better means, find the one constraint by measuring against a floor, try the cheapest lever first, prove every change, and stop when no one can tell the difference.',
     title: 'Make it faster, for real',
     pitch: [
-      'Name the one thing that limits speed, measure it, and guard the number so it cannot be gamed. Runs are compared against a bar set in advance, and the work stops when the limit moves.'
+      'Find the one thing that limits speed, by measuring rather than guessing, and fix the cheapest thing first. Every change is proven against the old code, and the work stops when no one could tell the difference.'
     ],
     scene: 'snowball'
   },
   {
     name: 'grounded-research',
-    line: 'Read the rules that bind what you make.',
-    more: 'Laws, platform terms, licences, contracts: every claim cites the text on file, or is marked from memory and never acted on. Not legal advice.',
-    title: 'Read the rules that bind what you make',
+    line: 'Prove what you claim.',
+    more: 'Every claim that matters carries a source, the record, a run or a line of logic. Memory is searched before anything is said about past work, and anything unchecked is marked and never acted on.',
+    title: 'Prove what you claim',
     pitch: [
-      'Laws, platform terms, licences, contracts. Every claim cites the text itself, or is marked as from memory and never acted on. Not legal advice.'
+      'Research of any kind, and any fact that is not common knowledge, comes with something you can check: a source, the record, a run or the logic. What comes from memory is marked as such, and never acted on.'
     ],
     scene: 'owl'
   },
@@ -107,7 +107,7 @@ export const SKILLS = [
     name: 'encounter',
     line: 'Your session, as a tabletop battle.',
     more: 'Every command is a spell, the machine answers as the Dungeon Master, and real exit codes are the dice. Helpers for bash, Node and Go.',
-    title: 'Make the long build a game',
+    title: 'Running scripts is casting spells',
     pitch: [
       'Every command is a spell, the machine answers as the Dungeon Master, and the real exit codes are the dice.'
     ],
@@ -115,12 +115,12 @@ export const SKILLS = [
   },
   {
     name: 'harden-project',
-    line: 'Audits a project, then installs the gates, checks and backup alarm that keep many agents from quietly breaking it.',
-    more: 'Shows what is missing before it changes anything, proves each check green on the current tree before turning it on, and works in the project\'s own conventions.',
+    line: 'Bring a project up to the project-guards rule.',
+    more: 'So many agents can change it at once without quietly breaking it, and your data is proven safe rather than assumed.',
     title: 'Harden the project',
     pitch: [
-      'Every commit runs the tests it touches, secrets and banned characters never land, and no agent can stash, reset or skip the hooks.',
-      'The backup check stays loud at every session and commit until a restore is proven, or you tell it to hush.'
+      'Every agent is sure of its own change. This skill gives the project the guards that catch what they get wrong, so mistakes stop at the door instead of in production.',
+      'It looks first and tells you what is missing and why it matters, then fits each guard to the way the project already works.'
     ],
     scene: 'husky'
   }
