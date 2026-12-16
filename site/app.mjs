@@ -88,7 +88,7 @@ const STEPS = [
 const Hero = () => header({ class: 'hero' },
   wordmark.el,
   h1('Build things that won\'t melt.'),
-  p({ class: 'lede' }, 'Everything you need is all around you. aigloo is rules and skills for Claude to turn your ideas into code, plastic, or anything you can imagine.'),
+  p({ class: 'lede' }, 'Everything you need is all around you. aigloo helps turn your ideas into reality.'),
   p({ class: 'actions' },
     a({ class: 'button quiet', href: REPO }, 'Source on GitHub')
   )
