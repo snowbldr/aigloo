@@ -109,14 +109,55 @@ const Story = () => {
 ...STEPS)
 }
 
+// Text with `code` in backticks, as in the install notes.
+const withCode = t => t.split('`').map((part, i) => i % 2 ? code(part) : part)
+
+// One tab per agent: the commands for it, a copy button, and what they do.
+// Arrow keys, Home and End move between tabs, as in the ARIA tabs pattern.
+const InstallTabs = () => {
+  const chosen = fnstate(0)
+  const tabs = INSTALL.map((t, i) => button({
+    class: 'tab',
+    type: 'button',
+    role: 'tab',
+    id: `tab-${i}`,
+    'aria-controls': `panel-${i}`,
+    'aria-selected': chosen.bindAttr(c => String(c === i)),
+    tabindex: chosen.bindAttr(c => c === i ? '0' : '-1'),
+    onclick: () => chosen(i)
+  }, t.agent))
+  const move = e => {
+    const n = tabs.length
+    const to = { ArrowRight: chosen() + 1, ArrowLeft: chosen() - 1 + n, Home: 0, End: n - 1 }[e.key]
+    if (to === undefined) return
+    e.preventDefault()
+    chosen(to % n)
+    tabs[chosen()].focus()
+  }
+  const panels = INSTALL.map((t, i) => div({
+    // A class, not the hidden attribute: fntags leaves out empty attributes.
+    class: chosen.bindAttr(c => c === i ? 'tab-panel' : 'tab-panel is-hidden'),
+    role: 'tabpanel',
+    id: `panel-${i}`,
+    'aria-labelledby': `tab-${i}`,
+    tabindex: '0'
+  },
+  div({ class: 'terminal' },
+    pre(code(t.lines.join('\n'))),
+    Copy(t.lines.join('\n'), 'Copy all')
+  ),
+  p({ class: 'small' }, ...withCode(t.note))
+  ))
+  return div({ class: 'install-tabs' },
+    div({ class: 'tabs', role: 'tablist', 'aria-label': 'Your agent', onkeydown: move }, ...tabs),
+    ...panels)
+}
+
 const Install = () => section({ id: 'start', class: 'start', 'aria-labelledby': 'start-h' },
   h2({ id: 'start-h' }, 'Start building'),
-  p({ class: 'lede' }, 'In Claude Code, one plugin adds every rule and every skill. Codex, Gemini CLI, Cursor, Copilot and OpenCode take the same skills and rules, set up in a minute.'),
-  div({ class: 'terminal' },
-    pre(code(INSTALL.join('\n'))),
-    Copy(INSTALL.join('\n'), 'Copy all')
-  ),
-  p({ class: 'small' }, 'Any rule can be turned off: name it in ', code('AIGLOO_RULES_OFF'), ' in your settings. ', a({ href: blob('README.md') + '#turning-a-rule-off' }, 'How to turn a rule off'), '. ', a({ href: blob('README.md') + '#other-agents' }, 'Setup for other agents'), ': every skill is a plain SKILL.md folder in the open Agent Skills format, and one script writes the rules into AGENTS.md.')
+  p({ class: 'lede' }, 'Pick your agent. Every skill is a plain SKILL.md folder in the open Agent Skills format, and the rules are plain text, so they work the same everywhere.'),
+  InstallTabs(),
+  p({ class: 'small' }, a({ href: blob('README.md') + '#turning-a-rule-off' }, 'How to turn a rule off'), '. ', a({ href: blob('README.md') + '#other-agents' }, 'More on other agents'), '.')
 )
 
 const Inside = () => section({ class: 'inside', 'aria-labelledby': 'inside-h' },

@@ -145,7 +145,45 @@ export const SKILLS = [
   }
 ]
 
+// One tab per agent on the install section. `lines` are the commands
+// (copied together); `note` is what they do, with `code` in backticks.
+// The non-Claude paths come from each agent's own docs, read 2026-12-15.
+const LINK_SKILLS = [
+  'git clone https://github.com/snowbldr/aigloo.git ~/aigloo',
+  'mkdir -p ~/.agents/skills',
+  'for s in ~/aigloo/skills/*/; do ln -s "${s%/}" ~/.agents/skills/; done'
+]
+const rulesNote = file => `Links every skill into \`~/.agents/skills\` and writes the rules into \`${file}\`, between two marker lines, leaving the rest of the file alone. Run the last line again after a \`git pull\` to update the rules. To leave a rule out, put \`AIGLOO_RULES_OFF=coding-laws\` (or any rule names) in front of it.`
+
 export const INSTALL = [
-  'claude plugin marketplace add snowbldr/aigloo',
-  'claude plugin install aigloo@aigloo'
+  {
+    agent: 'Claude Code',
+    lines: ['claude plugin marketplace add snowbldr/aigloo', 'claude plugin install aigloo@aigloo'],
+    note: 'One plugin adds every rule and every skill. To turn a rule off, name it in `AIGLOO_RULES_OFF` in your settings.'
+  },
+  {
+    agent: 'Codex',
+    lines: [...LINK_SKILLS, 'sh ~/aigloo/hooks/agents-md.sh ~/.codex/AGENTS.md'],
+    note: rulesNote('~/.codex/AGENTS.md')
+  },
+  {
+    agent: 'Gemini CLI',
+    lines: [...LINK_SKILLS, 'sh ~/aigloo/hooks/agents-md.sh ~/.gemini/GEMINI.md'],
+    note: rulesNote('~/.gemini/GEMINI.md')
+  },
+  {
+    agent: 'Cursor',
+    lines: [...LINK_SKILLS, 'cd your-project && sh ~/aigloo/hooks/agents-md.sh AGENTS.md'],
+    note: 'Links every skill into `~/.agents/skills`. Cursor keeps your own rules in its settings rather than in a file, so the last line writes the rules into a project\'s `AGENTS.md`: run it in each project, and again after a `git pull`.'
+  },
+  {
+    agent: 'Copilot',
+    lines: [...LINK_SKILLS, 'sh ~/aigloo/hooks/agents-md.sh ~/.copilot/copilot-instructions.md'],
+    note: rulesNote('~/.copilot/copilot-instructions.md')
+  },
+  {
+    agent: 'OpenCode',
+    lines: [...LINK_SKILLS, 'sh ~/aigloo/hooks/agents-md.sh ~/.config/opencode/AGENTS.md'],
+    note: rulesNote('~/.config/opencode/AGENTS.md')
+  }
 ]

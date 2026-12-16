@@ -280,7 +280,23 @@ footer {
 .inside ul { margin: 0.8rem 0 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
 .inside li p { margin: 0.25rem 0 0; color: rgba(234, 247, 255, 0.78); max-width: var(--measure); }
 .col-title { margin: 0; color: var(--frost); font-weight: 600; }
-.start .terminal { max-width: 46rem; }
+.install-tabs { max-width: 46rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.8rem; }
+.tab {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(169, 220, 243, 0.22);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: rgba(234, 247, 255, 0.78);
+  background: transparent;
+  cursor: pointer;
+}
+.tab:hover { color: var(--ice); border-color: rgba(169, 220, 243, 0.5); }
+.tab[aria-selected="true"] { color: var(--ink); background: var(--frost); border-color: var(--frost); font-weight: 600; }
+.tab:focus-visible, .tab-panel:focus-visible { outline: 2px solid var(--aurora); outline-offset: 2px; }
+.tab-panel.is-hidden { display: none; }
+.tab-panel .small { margin-top: 0.9rem; }
 .start .lede { margin-bottom: 1.5rem; }
 
 /* ---------------------------------------------------------------- small screens */
@@ -290,6 +306,9 @@ footer {
   .step, .step.flip { grid-template-columns: 1fr; }
   .flake-field { opacity: 0.55; }
   .ghost { font-size: 26vw; inset: 4rem auto auto 50%; }
+  /* The long background words are wider than a phone: without this a
+     phone browser zooms the whole page out to fit them. */
+  .story { overflow-x: clip; }
   .inside-cols { grid-template-columns: 1fr; }
 }
 
