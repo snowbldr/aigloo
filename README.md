@@ -1,6 +1,6 @@
 # aigloo
 
-Build something that won't melt.
+Build things that won't melt.
 
 You're knee-deep in everything you need.
 
