@@ -72,7 +72,7 @@ const SkillSection = s => Section(s.name,
 )
 
 const STEPS = [
-  Section('everywhere',
+  Section('snow',
     h2('AI is like snow'),
     p('Building things that last from snow takes skill, that is what aigloo gives you. The rules and skills guide your agents to help ensure that the projects you build will last.')
   ),
