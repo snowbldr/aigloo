@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs><clipPath id="dome"><path d="M3 24.5a13 13 0 0 1 26 0z"/></clipPath></defs>
+  <rect width="32" height="32" rx="7" fill="#06121f"/>
+  <path d="M3 24.5a13 13 0 0 1 26 0z" fill="#eaf7ff"/>
+  <path clip-path="url(#dome)" stroke="#a9dcf3" stroke-width="1.1" d="M0 20H32M0 15.5H32M8.5 20v5M23.5 20v5M11 15.5V20M21 15.5V20M16 11v4.5"/>
+  <path d="M12.5 24.5V21a3.5 3.5 0 0 1 7 0v3.5z" fill="#06121f"/>
+</svg>
