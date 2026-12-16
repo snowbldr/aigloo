@@ -1,6 +1,6 @@
 import { fnstate } from 'https://cdn.jsdelivr.net/npm/@srfnstack/fntags@1.4.1/src/fntags.mjs'
 import {
-  a, article, button, code, details, div, footer, h1, h2, header, img, li, main, p, pre, section, span, summary, ul
+  a, article, button, code, div, footer, h1, h2, header, img, li, main, p, pre, section, span, ul
 } from 'https://cdn.jsdelivr.net/npm/@srfnstack/fntags@1.4.1/src/fnelements.mjs'
 
 import { blob, INSTALL, REPO, RULES, SKILLS } from './data.mjs'
@@ -39,6 +39,13 @@ const Section = (word, ...body) => {
   return el
 }
 
+// A chapter card: a centred heading that opens the rules or the skills.
+const Chapter = (word, title, ...body) => {
+  const el = Section(word, h2(title), ...body.map(t => p(t)))
+  el.classList.add('chapter')
+  return el
+}
+
 // Scroll-linked motion: the giant word slides across as the section passes,
 // and the text eases in as it comes into view. Only where the browser has
 // scroll timelines; elsewhere everything simply sits in place.
@@ -52,14 +59,13 @@ const drift = (el, ghost, text) => {
     { timeline, rangeStart: 'entry 10%', rangeEnd: 'entry 85%', fill: 'both', easing: 'cubic-bezier(.2,.7,.2,1)' })
 }
 
-// A rule in the story: its name and one line, opening to a fuller
-// explanation and a link to the rule itself.
-const Rule = r => li(details({ class: 'rule' },
-  summary(span({ class: 'tool' }, r.name), span({ class: 'rule-line' }, r.line)),
-  div({ class: 'rule-more' },
-    ...r.detail.map(t => p(t)),
-    p({ class: 'small' }, a({ href: blob(r.file) }, `Read the ${r.name} rule on GitHub`), '.'))
-))
+// A rule's own section, a little shorter than a skill's: its name, its
+// one line, and what it makes the agent do.
+const RuleSection = r => {
+  const el = Section(r.name, Tool(r.name, r.file), h2(r.line), ...r.detail.map(t => p(t)))
+  el.classList.add('rule-step')
+  return el
+}
 
 const SkillSection = s => Section(s.name,
   Tool(s.name),
@@ -76,11 +82,10 @@ const STEPS = [
     h2('AI is like snow'),
     p('Building things that last from snow takes skill, that is what aigloo gives you. The rules and skills guide your agents to help ensure that the projects you build will last.')
   ),
-  Section('rules',
-    h2('Agents need rules'),
-    p('These always on rules ensure your agents make good choices and get the job done right.'),
-    ul({ class: 'rules' }, ...RULES.map(Rule))
-  ),
+  Chapter('rules', 'Agents need rules',
+    'These always on rules ensure your agents make good choices and get the job done right.'),
+  ...RULES.map(RuleSection),
+  Chapter('skills', 'Skilled agents get better results'),
   ...SKILLS.map(SkillSection)
 ]
 
@@ -94,7 +99,14 @@ const Hero = () => header({ class: 'hero' },
 )
 
 const Story = () => {
-  STEPS.forEach((s, i) => { if (i % 2) s.classList.add('flip'); s.drift() })
+  // Text alternates sides from section to section; chapter cards sit in
+  // the middle and start each run again on the left.
+  let side = 0
+  STEPS.forEach(s => {
+    if (s.classList.contains('chapter')) side = 0
+    else if (side++ % 2) s.classList.add('flip')
+    s.drift()
+  })
   return section({ class: 'story', 'aria-label': 'What aigloo helps with' },
 ...STEPS)
 }
