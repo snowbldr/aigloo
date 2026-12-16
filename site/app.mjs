@@ -32,9 +32,10 @@ const Copy = (text, label) => {
 // The story: one block of text per section, on alternating sides. The
 // skill sections come straight from SKILLS in data.mjs.
 const Section = (word, ...body) => {
-  const ghost = span({ class: 'ghost', 'aria-hidden': 'true' }, word)
+  // No word, no giant word behind the section.
+  const ghost = word ? span({ class: 'ghost', 'aria-hidden': 'true' }, word) : null
   const text = div({ class: 'step-text' }, ...body)
-  const el = article({ class: 'step' }, ghost, text)
+  const el = article({ class: 'step' }, ...(ghost ? [ghost] : []), text)
   el.drift = () => drift(el, ghost, text)
   return el
 }
@@ -53,7 +54,7 @@ const drift = (el, ghost, text) => {
   if (typeof ViewTimeline === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const timeline = new ViewTimeline({ subject: el })
   const flip = el.classList.contains('flip') ? -1 : 1
-  ghost.animate([{ transform: `translateX(${6 * flip}%)` }, { transform: `translateX(${-6 * flip}%)` }],
+  ghost?.animate([{ transform: `translateX(${6 * flip}%)` }, { transform: `translateX(${-6 * flip}%)` }],
     { timeline, rangeStart: 'cover 0%', rangeEnd: 'cover 100%', fill: 'both' })
   text.animate([{ opacity: 0, transform: `translateX(${-24 * flip}px)` }, { opacity: 1, transform: 'none' }],
     { timeline, rangeStart: 'entry 10%', rangeEnd: 'entry 85%', fill: 'both', easing: 'cubic-bezier(.2,.7,.2,1)' })
@@ -78,7 +79,7 @@ const SkillSection = s => Section(s.name,
 )
 
 const STEPS = [
-  Chapter('snow', 'AI is like snow',
+  Chapter(null, 'AI is like snow',
     'Building things that last from snow takes skill, that is what aigloo gives you. The rules and skills guide your agents to help ensure that the projects you build will last.'),
   Chapter('rules', 'Agents need rules',
     'These always on rules ensure your agents make good choices and get the job done right.'),

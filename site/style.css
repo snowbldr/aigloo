@@ -86,13 +86,12 @@ a:hover { color: var(--ice); }
 /* ---------------------------------------------------------------- hero */
 
 .hero {
-  min-height: 84vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 4rem 0 3rem;
+  padding: clamp(4rem, 14vh, 9rem) 0 0;
 }
 
 .wordmark { display: block; width: min(100%, 50rem); height: auto; overflow: visible; }
@@ -201,7 +200,7 @@ html { scroll-behavior: smooth; }
 .step.chapter h2 { font-size: clamp(2.3rem, 5vw, 4rem); }
 .step.chapter p { font-size: 1.12rem; }
 /* The first card follows straight on from the hero. */
-.step.chapter:first-child { padding-top: 0; }
+.step.chapter:first-child { padding-top: calc(clamp(3rem, 8vh, 5rem) + clamp(5rem, 16vh, 9rem)); }
 
 /* A rule is a short, firm statement: less room than a skill. */
 .step.rule-step { padding: clamp(1.4rem, 4vh, 2.6rem) 0; }
@@ -302,7 +301,7 @@ footer {
 /* ---------------------------------------------------------------- small screens */
 
 @media (max-width: 860px) {
-  .hero { min-height: 80vh; }
+  .hero { padding-top: clamp(3rem, 10vh, 6rem); }
   .step, .step.flip { grid-template-columns: 1fr; }
   .flake-field { opacity: 0.55; }
   .ghost { font-size: 26vw; inset: 4rem auto auto 50%; }
