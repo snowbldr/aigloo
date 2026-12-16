@@ -128,16 +128,18 @@ h1 {
 
 /* Always there, out of the way: for when you came back for the install
    lines and not the story. */
-.to-reference {
+.button.to-reference {
   position: fixed;
   right: clamp(1rem, 3vw, 2rem);
   bottom: clamp(1rem, 3vw, 2rem);
   z-index: 10;
   padding: 0.55rem 1.1rem;
   font-size: 0.85rem;
-  background: rgba(10, 18, 28, 0.72);
-  backdrop-filter: blur(8px);
+  /* Near solid, so it stays readable over text it passes. */
+  background: rgba(6, 18, 31, 0.94);
+  box-shadow: inset 0 0 0 1px rgba(169, 220, 243, 0.4), 0 4px 18px rgba(0, 0, 0, 0.45);
 }
+.button.to-reference:hover { background: #12283a; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 

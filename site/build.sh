@@ -6,6 +6,6 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 out=${1:-"$root/_site"}
 rm -rf "$out"
 mkdir -p "$out/img"
-cp "$root"/site/index.html "$root"/site/style.css "$root"/site/*.mjs "$root"/site/favicon.svg "$root"/site/apple-touch-icon.png "$out"/
+cp "$root"/site/index.html "$root"/site/style.css "$root"/site/*.mjs "$root"/site/favicon.svg "$root"/site/apple-touch-icon.png "$root"/site/og.png "$out"/
 cp "$root"/skills/evolve/example/results/*.png "$out/img/"
 echo "built $out"
