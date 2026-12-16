@@ -77,8 +77,8 @@ const STEPS = [
     p('Building things that last from snow takes skill, that is what aigloo gives you. The rules and skills guide your agents to help ensure that the projects you build will last.')
   ),
   Section('rules',
-    h2('Rules for every session'),
-    p('They load when a session starts and shape how your agent works, whatever the job:'),
+    h2('Agents need rules'),
+    p('These always on rules ensure your agents make good choices and get the job done right.'),
     ul({ class: 'rules' }, ...RULES.map(Rule))
   ),
   ...SKILLS.map(SkillSection)
