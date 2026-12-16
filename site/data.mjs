@@ -60,7 +60,7 @@ export const RULES = [
 
 // One section of the page per skill, in this order. To add a skill, add an
 // entry: `title` and `pitch` are what the page says, and `proof` is an
-// optional picture with a link. Each section gets its own snowflake.
+// optional picture (with its pixel size) and a link. Each section gets its own snowflake.
 export const SKILLS = [
   {
     name: 'evolve',
@@ -69,12 +69,12 @@ export const SKILLS = [
     title: 'Evolve solutions',
     pitch: [
       'A shape, a layout, a schedule, a set of parameters: if you can say what good looks like, evolve can search for it. It turns that into a score, proves the score on answers you already know, then breeds thousands of candidates and keeps the best.',
-      'On a toy park with five gates and a pond, every one-minute run beat the paths drawn by hand.'
+      'Shown a drawing of a snowflake, it searched a snow growth model for the settings that grow one like it: an exact match for a plate, and ferns this close in under half a minute a search.'
     ],
     proof: {
-      img: 'img/3-sprint-winners.png',
-      alt: 'Four searched path networks, scoring 151.0 to 152.7: two loop around the pond, two run a bar across the top with branches down to the low gates',
-      file: 'skills/evolve/example/results/README.md',
+      img: 'img/snowflake-fern.png', width: 1330, height: 386,
+      alt: 'A drawn fern-like snowflake beside three grown by the search, likeness 72.3 to 76.7. Each grown flake lies over the drawing: white where both have ice, blue where extra ice grew, pink where the drawing has ice that did not grow.',
+      file: 'skills/evolve/example/snowflake/results/README.md',
       text: 'See the whole run, with the commands, pictures and scores'
     }
   },

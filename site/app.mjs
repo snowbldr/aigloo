@@ -73,16 +73,16 @@ const SkillSection = s => Section(s.name,
   h2(s.title),
   ...s.pitch.map(t => p(t)),
   ...(s.proof
-    ? [img({ src: s.proof.img, alt: s.proof.alt, loading: 'lazy', width: 1080, height: 300 }),
+    ? [img({ src: s.proof.img, alt: s.proof.alt, loading: 'lazy', width: s.proof.width, height: s.proof.height }),
         p({ class: 'small' }, a({ href: blob(s.proof.file) }, s.proof.text), '.')]
     : [])
 )
 
 const STEPS = [
   Chapter(null, 'AI is like snow',
-    'Building things that last from snow takes skill, that is what aigloo gives you. The rules and skills guide your agents to help ensure that the projects you build will last.'),
+    'Building things that last from snow takes skill: that is what aigloo gives you. The rules and skills guide your agents to help ensure that the projects you build will last.'),
   Chapter('rules', 'Agents need rules',
-    'These always on rules ensure your agents make good choices and get the job done right.'),
+    'These always-on rules ensure your agents make good choices and get the job done right.'),
   ...RULES.map(RuleSection),
   Chapter('skills', 'Skilled agents get better results'),
   ...SKILLS.map(SkillSection)
@@ -161,8 +161,8 @@ const Install = () => section({ id: 'start', class: 'start', 'aria-labelledby': 
   p({ class: 'small' }, a({ href: blob('README.md') + '#turning-a-rule-off' }, 'How to turn a rule off'), '. ', a({ href: blob('README.md') + '#other-agents' }, 'More on other agents'), '.')
 )
 
-const Inside = () => section({ class: 'inside', 'aria-labelledby': 'inside-h' },
-  h2({ id: 'inside-h' }, 'Everything inside'),
+const Inside = () => section({ id: 'inside', class: 'inside', 'aria-labelledby': 'inside-h' },
+  h2({ id: 'inside-h', tabindex: '-1' }, 'Everything inside'),
   div({ class: 'inside-cols' },
     div(
       p({ class: 'col-title' }, 'Rules, in every session'),
@@ -180,7 +180,7 @@ const Inside = () => section({ class: 'inside', 'aria-labelledby': 'inside-h' },
 const Page = () => div({ class: 'page' },
   Hero(),
   main(Story(), Install(), Inside()),
-  a({ class: 'button quiet to-reference', href: '#start' }, 'Reference'),
+  a({ class: 'button quiet to-reference', href: '#inside' }, 'Reference'),
   footer(p('MIT licensed. Built with ', a({ href: 'https://github.com/SRFNStack/fntags' }, 'fntags'), '. ', a({ href: REPO }, 'snowbldr/aigloo'), '.'))
 )
 

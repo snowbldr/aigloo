@@ -265,6 +265,11 @@ h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.15re
 }
 
 .copy.copied { background: var(--aurora); }
+/* On a phone the button would cover the end of the first line: give it a
+   row of its own above the commands. */
+@media (max-width: 860px) {
+  .terminal pre { padding-top: 3.4rem; }
+}
 
 footer {
   padding: 3rem 0 4rem;
