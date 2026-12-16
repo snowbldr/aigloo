@@ -1,0 +1,15 @@
+{
+  "description": "Adds the aigloo rules to every session's context, except the ones turned off in AIGLOO_RULES_OFF",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

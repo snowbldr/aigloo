@@ -1,9 +1,0 @@
-{
-  "name": "say-your-reading",
-  "description": "An always-on rule for ambiguous requests: say how you read a word that can be built more than one way and go ahead; ask one question only when you cannot tell and a wrong guess is costly; settle small details yourself; never add what was not asked for.",
-  "version": "0.1.0",
-  "author": { "name": "snowbldr" },
-  "homepage": "https://github.com/snowbldr/aigloo",
-  "repository": "https://github.com/snowbldr/aigloo",
-  "license": "MIT"
-}

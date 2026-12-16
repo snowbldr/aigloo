@@ -4,33 +4,13 @@
     "name": "snowbldr"
   },
   "metadata": {
-    "description": "aigloo: skills that help AI coding agents do better work."
+    "description": "aigloo: rules and skills that help AI coding agents do better work."
   },
   "plugins": [
     {
       "name": "aigloo",
       "source": "./",
-      "description": "Skills that help AI coding agents work better. Whole-project audits that fix what they find, 3D print coupons and print debugging, and session narration as a tabletop encounter."
-    },
-    {
-      "name": "say-your-reading",
-      "source": "./plugins/say-your-reading",
-      "description": "An always-on rule for ambiguous requests: say your reading and go ahead, ask only when you cannot tell and a wrong guess is costly."
-    },
-    {
-      "name": "done-means",
-      "source": "./plugins/done-means",
-      "description": "An always-on rule for finishing work: done condition first, shortcuts in how but never in what, done claims carry evidence, stop the line on a defect, answer first."
-    },
-    {
-      "name": "coding-laws",
-      "source": "./plugins/coding-laws",
-      "description": "Always-on coding laws: run twice and die midway, tests that can fail, a mistake seen twice becomes a guard, one writer one way, numbers checked before trusted, no cap before an issue."
-    },
-    {
-      "name": "project-guards",
-      "source": "./plugins/project-guards",
-      "description": "An always-on rule for how every project is set up so many agents cannot quietly break it: gated commits by lane, a steel thread, secret and access checks, a backup check that stays loud until proven or forced quiet by the owner, worktree safety and deploy gates."
+      "description": "Rules and skills that help AI coding agents work better. Five always-on rules (finish what was asked and prove it, back your claims, coding laws, check your understanding, project hardening), each of which can be turned off, and skills for whole-project audits, hardening a project, honest optimizing, design search, grounded research, 3D print coupons and print debugging, and session narration as a tabletop encounter."
     }
   ]
 }

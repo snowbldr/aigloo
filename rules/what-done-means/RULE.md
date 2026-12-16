@@ -1,4 +1,4 @@
-# Done means: finish what was asked, and prove it
+# What done means: finish what was asked, and prove it
 
 - Write the done condition before the work, as an outcome someone could
   observe ("the job succeeds on three forced failures in a row"), not as

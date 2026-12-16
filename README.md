@@ -23,16 +23,12 @@ In Claude Code:
 ```bash
 claude plugin marketplace add snowbldr/aigloo
 claude plugin install aigloo@aigloo
-claude plugin install done-means@aigloo
-claude plugin install coding-laws@aigloo
-claude plugin install say-your-reading@aigloo
-claude plugin install project-guards@aigloo
 ```
 
-Installing `aigloo` adds every skill; the other four add the rules, which
-apply to every session from then on. Start a new session and work as
-usual. Each piece is described below, so you can take only the ones you
-want.
+That one plugin adds every skill and every rule. The rules apply to every
+session from then on; the skills load when a job calls for one. Start a
+new session and work as usual. Each piece is described below, and any
+rule can be [turned off](#turning-a-rule-off).
 
 Each skill is a plain `SKILL.md` folder, so it works in Claude Code and in
 any agent that reads the same format.
@@ -48,33 +44,40 @@ any agent that reads the same format.
 | [optimize](skills/optimize/SKILL.md) | Makes something faster, smaller or cheaper, for real. Says what better means and guards the number against gaming, builds a harness checked against the real figure, finds the one constraint by profiling against a floor, tries the cheapest lever first, proves each change with interleaved runs and a test of old against new, and stops when users can no longer tell. Ships references on measuring and on the techniques that paid off, drawn from two optimization rounds that took a UI library and a web framework up public benchmarks. |
 | [grounded-research](skills/grounded-research/SKILL.md) | Backs every claim that matters with something you can check: a source, the record, a run, or a line of logic. Searches memory before saying anything about past work, marks what comes from memory and never acts on it, writes the case against before taking a position, keeps decision records, and drafts one question at a time for an expert. For research of any kind, and for any fact that is not common knowledge. |
 | [evolve](skills/evolve/SKILL.md) | Runs an evolutionary search on a design or optimisation problem. It interviews you until the problem can be modelled, sorts real limits from assumptions, proves the score on designs you already know, then searches in one-minute runs whose results you judge before anything long starts. After every run it sends you a review packet: the result in the form you judge it by (pictures for shapes and layouts, the key numbers for parameters or schedules), problems it found on its own with the evidence, and the rules in force. Ships a driver (natural-law randomness, logged stall breakers, sprints that seed long runs, finer-model rescoring, a rough search then refinement pass), a catalogue of techniques, a list of mistakes to avoid and a worked example. |
-| [harden-project](skills/harden-project/SKILL.md) | Brings a project up to the project-guards rule, so many agents can change it at once without quietly breaking it, and its data is proven safe rather than assumed. It looks first, tells you what is missing and why it matters, then fits each guard to the way the project already works. Ships the drop-in files. |
+| [harden-project](skills/harden-project/SKILL.md) | Brings a project up to the project-hardening rule, so many agents can change it at once without quietly breaking it, and its data is proven safe rather than assumed. It looks first, tells you what is missing and why it matters, then fits each guard to the way the project already works. Ships the drop-in files. |
 
 ## Rules
 
-A rule is an instruction meant to apply to every request, so it ships as
-a plugin that adds it to every session's context, not as a skill that
-loads only when the agent thinks it fits.
+A rule is an instruction meant to apply to every request, so the plugin
+adds it to every session's context when the session starts, instead of
+leaving it as a skill that loads only when the agent thinks it fits.
 
 | Rule | What it does |
 |---|---|
-| [say-your-reading](plugins/say-your-reading/RULE.md) | For requests that can be read more than one way. Say in one line how you read a word like smooth, clean or better, and go ahead; ask one short question only when you truly cannot tell which reading is meant and a wrong guess would be costly (a long run, something that cannot be undone, something about to be printed or bought). Settle small details yourself and never add what was not asked for. |
-| [done-means](plugins/done-means/RULE.md) | For finishing work. Write the done condition before the work, as an outcome you could observe. Shortcuts in how, never in what: a requirement left out is not done. A claim of done carries its evidence, requirement by requirement. Stop the line on a defect instead of shipping around it. Answer first. Drawn from Lamport, Simon, Feynman, Toyota and Minto. |
-| [coding-laws](plugins/coding-laws/RULE.md) | Nine laws for code an agent writes: run twice and die midway, a test can fail, reproduce before fixing, a mistake seen twice becomes a guard, one writer and one way, a shortcut names its limit, a number is checked before it is trusted, no cap before an issue, and reliability before speed. [Where each one comes from](plugins/coding-laws/HISTORY.md). |
-| [project-guards](plugins/project-guards/RULE.md) | How every project is set up so many agents at once cannot quietly break it: a gate on every commit, tests that cover access, no secrets in git, data that is backed up and proven by a restore, a backup check only the owner may silence, worktree safety (add by name, never stash or reset over others' work, no force push) and deploy gates. The harden-project skill brings a project up to it. |
+| [check-your-understanding](rules/check-your-understanding/RULE.md) | For requests that can be understood more than one way. Say in one line what you understood by a word like smooth, clean or better, and go ahead; ask one short question only when you truly cannot tell which meaning is intended and a wrong guess would be costly (a long run, something that cannot be undone, something about to be printed or bought). Settle small details yourself and never add what was not asked for. |
+| [back-your-claims](rules/back-your-claims/RULE.md) | A claim that is not common knowledge, and that the user might act on, says how it is known: a source, the record, a run, or a line of logic. Check cheaply instead of recalling, search memory before claiming to know or not know past work, and mark anything unbacked as from memory, never to be acted on. The grounded-research skill takes it further for longer research and high stakes. |
+| [what-done-means](rules/what-done-means/RULE.md) | What done means when finishing work. Write the done condition before the work, as an outcome you could observe. Shortcuts in how, never in what: a requirement left out is not done. A claim of done carries its evidence, requirement by requirement. Stop the line on a defect instead of shipping around it. Answer first. Drawn from Lamport, Simon, Feynman, Toyota and Minto. |
+| [coding-laws](rules/coding-laws/RULE.md) | Nine laws for code an agent writes: run twice and die midway, a test can fail, reproduce before fixing, a mistake seen twice becomes a guard, one writer and one way, a shortcut names its limit, a number is checked before it is trusted, no cap before an issue, and reliability before speed. [Where each one comes from](rules/coding-laws/HISTORY.md). |
+| [project-hardening](rules/project-hardening/RULE.md) | How every project is hardened so many agents at once cannot quietly break it: a gate on every commit, tests that cover access, no secrets in git, data that is backed up and proven by a restore, a backup check only the owner may silence, worktree safety (add by name, never stash or reset over others' work, no force push) and deploy gates. The harden-project skill brings a project up to it. |
 
-Each rule is its own plugin, so take only the ones you want. Install one
-for every project with the second line, or for one project with the last
-line, run from inside that project (say-your-reading shown):
+### Turning a rule off
 
-```bash
-claude plugin marketplace add snowbldr/aigloo
-claude plugin install say-your-reading@aigloo
-claude plugin install say-your-reading@aigloo --scope project
+All five rules are on once the plugin is installed. To turn some off,
+name them in `AIGLOO_RULES_OFF`, in the `env` block of a Claude Code
+`settings.json`: `~/.claude/settings.json` for every project, or a
+project's `.claude/settings.json` for that project alone.
+
+```json
+{
+  "env": { "AIGLOO_RULES_OFF": "coding-laws, check-your-understanding" }
+}
 ```
 
-Or paste a rule's `RULE.md` into your `CLAUDE.md`, or your agent's
-`AGENTS.md`, under its own heading.
+Names are separated by commas or spaces, and `all` turns every rule off.
+It takes effect in the next session.
+
+To use a rule without the plugin, paste its `RULE.md` into your
+`CLAUDE.md`, or your agent's `AGENTS.md`, under its own heading.
 
 ## Install
 

@@ -17,12 +17,12 @@ fi
 # File edits (Edit, Write): the backup record and the installed hooks are not
 # edited by hand.
 if printf '%s' "$input" | grep -qE '"file_path"[[:space:]]*:[[:space:]]*"[^"]*(backup-state|\.git/hooks/[^"]*)"'; then
-  echo "project-guards: refused: the backup record is written only by .guards/backup-check.sh, and hooks only by .guards/install-hooks.sh." >&2
+  echo "project-hardening: refused: the backup record is written only by .guards/backup-check.sh, and hooks only by .guards/install-hooks.sh." >&2
   exit 2
 fi
 [ -z "$cmd" ] && exit 0
 
-deny() { echo "project-guards: refused: $1" >&2; echo "If the owner wants it, they run it themself." >&2; exit 2; }
+deny() { echo "project-hardening: refused: $1" >&2; echo "If the owner wants it, they run it themself." >&2; exit 2; }
 has() { printf '%s' "$cmd" | grep -qE -- "$1"; }
 # git, its global options (-C dir, -c key=value), then the subcommand
 G='git[[:space:]]+((-C|-c)[[:space:]]+[^[:space:]]+[[:space:]]+)*'

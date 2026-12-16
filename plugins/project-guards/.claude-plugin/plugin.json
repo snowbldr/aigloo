@@ -1,9 +1,0 @@
-{
-  "name": "project-guards",
-  "description": "An always-on rule for how every project is set up so many agents cannot quietly break it: gated commits by lane, a steel thread, secrets and access checks, a backup check that stays loud until proven or forced quiet by the owner, worktree safety and deploy gates.",
-  "version": "0.1.0",
-  "author": { "name": "snowbldr" },
-  "homepage": "https://github.com/snowbldr/aigloo",
-  "repository": "https://github.com/snowbldr/aigloo",
-  "license": "MIT"
-}

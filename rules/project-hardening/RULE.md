@@ -1,4 +1,4 @@
-# Project guards: set every project up so it cannot quietly break itself
+# Project hardening: set every project up so it cannot quietly break itself
 
 Many agents change a project at once, and each one is sure of its change.
 These rules make the project catch what they get wrong. They bind every

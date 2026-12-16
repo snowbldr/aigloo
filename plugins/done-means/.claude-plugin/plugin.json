@@ -1,9 +1,0 @@
-{
-  "name": "done-means",
-  "description": "An always-on rule for finishing work: write the done condition first, shortcuts in how but never in what, a claim of done carries its evidence, stop the line on a defect, answer first.",
-  "version": "0.1.0",
-  "author": { "name": "snowbldr" },
-  "homepage": "https://github.com/snowbldr/aigloo",
-  "repository": "https://github.com/snowbldr/aigloo",
-  "license": "MIT"
-}

@@ -14,6 +14,14 @@
 </head>
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="ghost-outline" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="erode" radius="1" result="inside"/>
+      <feComposite in="SourceAlpha" in2="inside" operator="out" result="edge"/>
+      <feFlood flood-color="#a9dcf3" flood-opacity="0.2"/>
+      <feComposite in2="edge" operator="in"/>
+    </filter>
+  </svg>
   <noscript><p class="noscript">This page draws itself with JavaScript. Everything on it is also in the <a href="https://github.com/snowbldr/aigloo">README on GitHub</a>.</p></noscript>
 </body>
 </html>
