@@ -78,10 +78,8 @@ const SkillSection = s => Section(s.name,
 )
 
 const STEPS = [
-  Section('snow',
-    h2('AI is like snow'),
-    p('Building things that last from snow takes skill, that is what aigloo gives you. The rules and skills guide your agents to help ensure that the projects you build will last.')
-  ),
+  Chapter('snow', 'AI is like snow',
+    'Building things that last from snow takes skill, that is what aigloo gives you. The rules and skills guide your agents to help ensure that the projects you build will last.'),
   Chapter('rules', 'Agents need rules',
     'These always on rules ensure your agents make good choices and get the job done right.'),
   ...RULES.map(RuleSection),

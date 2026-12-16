@@ -86,7 +86,7 @@ a:hover { color: var(--ice); }
 /* ---------------------------------------------------------------- hero */
 
 .hero {
-  min-height: 92vh;
+  min-height: 84vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -200,6 +200,8 @@ html { scroll-behavior: smooth; }
 .step.chapter { grid-template-columns: minmax(0, 46rem); justify-content: center; text-align: center; padding: clamp(5rem, 16vh, 9rem) 0 clamp(3rem, 8vh, 5rem); }
 .step.chapter h2 { font-size: clamp(2.3rem, 5vw, 4rem); }
 .step.chapter p { font-size: 1.12rem; }
+/* The first card follows straight on from the hero. */
+.step.chapter:first-child { padding-top: 0; }
 
 /* A rule is a short, firm statement: less room than a skill. */
 .step.rule-step { padding: clamp(1.4rem, 4vh, 2.6rem) 0; }
