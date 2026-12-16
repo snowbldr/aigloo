@@ -73,9 +73,8 @@ const SkillSection = s => Section(s.name,
 
 const STEPS = [
   Section('everywhere',
-    h2('Snow is everywhere'),
-    p('Ask an AI for code, a part to print or a design, and you get it in seconds, as much as you like. Like snow, it is free and it is everywhere.'),
-    p('Making it into something that lasts takes know-how. That is what is here: rules your agent follows in every session, and a skill for each hard part of making things.')
+    h2('AI is like snow'),
+    p('Building things that last from snow takes skill, that is what aigloo gives you. The rules and skills guide your agents to help ensure that the projects you build will last.')
   ),
   Section('rules',
     h2('Rules for every session'),
