@@ -14,8 +14,10 @@ before it is turned on.
 
 The rule is in `rules/project-hardening/RULE.md` of this repository (or in
 the session's context, if the plugin is installed). The drop-in files are
-in `templates/guards/`; they are bash, because git hooks and Claude Code
-hooks run them in any project with nothing to build. Everything else you
+in `templates/guards/`; they are bash, because git hooks and coding agents'
+hooks run them in any project with nothing to build. The git hooks guard
+every commit whoever makes it, person or agent; the agent guard adds a
+second line for whichever coding agents work in the project. Everything else you
 write (access test checks, proof commands, drill scripts) goes in the
 project's own language.
 
@@ -117,12 +119,35 @@ user's working tree:
 
 ### d. Agent guard
 
-Merge `templates/guards/settings.json` into `.claude/settings.json`: add
-the hooks to what is there, never replace the file. Fill `.guards/agent-deny`
+`agent-guard.sh` works with any coding agent that can run a command before
+a tool call and block it on exit 2. Wire it into each agent the project
+uses, merging into what is there and never replacing a file:
+
+| Agent | Template | Merge into |
+|---|---|---|
+| Claude Code | `agents/claude-code.json` | `.claude/settings.json` |
+| Codex | `agents/codex.json` | `.codex/hooks.json` (the user trusts it once with `/hooks`) |
+| Gemini CLI | `agents/gemini-cli.json` | `.gemini/settings.json` |
+| Cursor | `agents/cursor.json` | `.cursor/hooks.json` |
+| GitHub Copilot | `agents/copilot.json` | a file in `.github/hooks/` |
+
+The non-Claude templates follow each vendor's hook docs as read on
+2026-12-15; check the docs if a hook does not fire. Ask which agents the
+project uses rather than wiring all five. Known gaps, to say in the
+report: Cursor's template guards shell commands only, not file edits; on
+Copilot the guard sees shell commands but its edit events were not
+documented; and the backup banner at session start reaches Claude Code and
+Codex only (for the others it still shows at every commit). OpenCode has
+no command hooks, only JS plugins: there the git hooks are the guard.
+
+Fill `.guards/agent-deny`
 with the project's owner-only commands (deploy, push to main if agents work
 on branches, a production database client). Prove it by piping sample
 events through `agent-guard.sh`: `git stash` and `git commit --no-verify`
-exit 2, `git commit -m x` and the project's test command exit 0.
+exit 2, `git commit -m x` and the project's test command exit 0. For an
+agent other than Claude Code, pipe that agent's own event shape (for
+Cursor `{"command":"git stash"}`, for Copilot
+`{"toolName":"bash","toolArgs":"{\"command\":\"git stash\"}"}`).
 
 ### e. Backups
 

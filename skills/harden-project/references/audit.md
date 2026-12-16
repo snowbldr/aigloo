@@ -59,7 +59,7 @@ something in the "how to tell" column fails.
 | Item | How to tell |
 |---|---|
 | Agent rules file | CLAUDE.md or AGENTS.md states the gate, add by name, no stash or reset, the push and merge policy. |
-| Agent guard | `.claude/settings.json` has a PreToolUse hook refusing `--no-verify`, force push, stash, reset --hard, add -A. |
+| Agent guard | Each agent the project uses has a pre-tool hook (`.claude/settings.json`, `.codex/hooks.json`, `.gemini/settings.json`, `.cursor/hooks.json`, `.github/hooks/`) refusing `--no-verify`, force push, stash, reset --hard, add -A. |
 | Worktrees | Sessions use worktrees, or the rules say who owns which files. |
 | Shared resource locks | Tests that share a fixed port or device take a lock that survives a dead holder. |
 

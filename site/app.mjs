@@ -102,12 +102,12 @@ const Story = () => {
 
 const Install = () => section({ id: 'start', class: 'start', 'aria-labelledby': 'start-h' },
   h2({ id: 'start-h' }, 'Start building'),
-  p({ class: 'lede' }, 'In Claude Code. One plugin adds every rule and every skill.'),
+  p({ class: 'lede' }, 'In Claude Code, one plugin adds every rule and every skill. Codex, Gemini CLI, Cursor, Copilot and OpenCode take the same skills and rules, set up in a minute.'),
   div({ class: 'terminal' },
     pre(code(INSTALL.join('\n'))),
     Copy(INSTALL.join('\n'), 'Copy all')
   ),
-  p({ class: 'small' }, 'Any rule can be turned off: name it in ', code('AIGLOO_RULES_OFF'), ' in your settings. ', a({ href: blob('README.md') + '#turning-a-rule-off' }, 'How to turn a rule off'), '. Every skill is a plain SKILL.md folder, so it works in any agent that reads that format, and every rule is a short RULE.md you can paste into CLAUDE.md or AGENTS.md.')
+  p({ class: 'small' }, 'Any rule can be turned off: name it in ', code('AIGLOO_RULES_OFF'), ' in your settings. ', a({ href: blob('README.md') + '#turning-a-rule-off' }, 'How to turn a rule off'), '. ', a({ href: blob('README.md') + '#other-agents' }, 'Setup for other agents'), ': every skill is a plain SKILL.md folder in the open Agent Skills format, and one script writes the rules into AGENTS.md.')
 )
 
 const Inside = () => section({ class: 'inside', 'aria-labelledby': 'inside-h' },

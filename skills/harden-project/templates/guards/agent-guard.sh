@@ -1,22 +1,41 @@
 #!/usr/bin/env bash
-# A Claude Code PreToolUse hook for Bash. It refuses the commands that let
-# one agent break the project for everyone: skipping the hooks, rewriting
-# shared history, sweeping up or throwing away other sessions' files, and
-# silencing the backup check. Exit 2 blocks the command and shows the reason
-# to the agent. The owner can still run any of these themself.
+# A pre-tool hook for coding agents. It refuses the commands that let one
+# agent break the project for everyone: skipping the hooks, rewriting shared
+# history, sweeping up or throwing away other sessions' files, and silencing
+# the backup check. The owner can still run any of these themself.
+#
+# It reads the agent's event as JSON on stdin and blocks with exit 2 and the
+# reason on stderr, which Claude Code, Codex, Gemini CLI, Cursor and Copilot
+# all accept. The wiring for each is in agents/. It understands their event
+# shapes: tool_input.command (Claude Code, Codex, Gemini CLI, Copilot with
+# PascalCase events), command (Cursor beforeShellExecution) and toolArgs
+# (Copilot), and an apply_patch's file headers (Codex).
 #
 # Extra refusals for this project (deploys, pushes to main, a production
 # database) go in .guards/agent-deny:  extended-regex<TAB>reason
 set -uo pipefail
 input="$(cat)"
+proj="${CLAUDE_PROJECT_DIR:-${GEMINI_PROJECT_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}}"
+tool=""
 if command -v jq >/dev/null 2>&1; then
-  cmd="$(printf '%s' "$input" | jq -r '.tool_input.command // empty' 2>/dev/null)"
+  tool="$(printf '%s' "$input" | jq -r '.tool_name // .toolName // empty' 2>/dev/null)"
+  cmd="$(printf '%s' "$input" | jq -r '
+    .tool_input.command // .command //
+    (.toolArgs | if type == "string" then (fromjson? // {}) else . end | .command?) //
+    empty' 2>/dev/null)"
 else
   cmd="$input" # no jq: match the raw event; a false refusal is safer than a miss
 fi
-# File edits (Edit, Write): the backup record and the installed hooks are not
-# edited by hand.
-if printf '%s' "$input" | grep -qE '"file_path"[[:space:]]*:[[:space:]]*"[^"]*(backup-state|\.git/hooks/[^"]*)"'; then
+# File edits: the backup record and the installed hooks are not edited by
+# hand. Edit and Write tools name the file in file_path; Codex's apply_patch
+# names it in a "*** Update File:" header of the patch.
+patch_hit=no
+case "$tool" in
+  apply_patch|Edit|Write)
+    printf '%s' "$cmd" | grep -qE '^\*\*\* (Add|Update|Delete) File:.*(backup-state|\.git/hooks/)' && patch_hit=yes
+    cmd="" ;; # a patch's text is code, not a command: do not match it below
+esac
+if [ "$patch_hit" = yes ] || printf '%s' "$input" | grep -qE '"file_path"[[:space:]]*:[[:space:]]*"[^"]*(backup-state|\.git/hooks/[^"]*)"'; then
   echo "project-hardening: refused: the backup record is written only by .guards/backup-check.sh, and hooks only by .guards/install-hooks.sh." >&2
   exit 2
 fi
@@ -40,10 +59,10 @@ has "$G"'commit[^;&|]*[[:space:]]-[a-zA-Z]*a[a-zA-Z]*([[:space:]]|$)' && deny "c
 has 'backup-check\.sh[^;&|]*[[:space:]](quiet|unquiet)' && deny "only the owner may quiet the backup check."
 has '(>|tee[[:space:]]|sed[^;&|]*-i|perl[^;&|]*-i|mv[[:space:]]|cp[[:space:]]|rm[[:space:]])[^;&|]*backup-state' && deny "the backup record is written only by .guards/backup-check.sh."
 
-if [ -f "${CLAUDE_PROJECT_DIR:-.}/.guards/agent-deny" ]; then
+if [ -f "$proj/.guards/agent-deny" ]; then
   while IFS=$'\t' read -r re why || [ -n "$re" ]; do
     case "$re" in ''|'#'*) continue ;; esac
     has "$re" && deny "${why:-this project reserves it for the owner} ($re)"
-  done < "${CLAUDE_PROJECT_DIR:-.}/.guards/agent-deny"
+  done < "$proj/.guards/agent-deny"
 fi
 exit 0

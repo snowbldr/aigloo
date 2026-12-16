@@ -138,14 +138,18 @@ said to go ahead without asking, start.
 
 ## Phase 3: brief and start the lanes
 
-Each lane is its own session or agent in its own git worktree, on the
-strongest model available. Use whatever your harness offers for that: in
-the Claude Code desktop app, `start_session` with `use_worktree: true` and
-`context` "fresh" gives each lane a session the operator can open and
-steer; elsewhere, a subagent with worktree isolation (`isolation:
-"worktree"` on the Agent tool), or a worktree per lane by hand
-([`git worktree add`](https://git-scm.com/docs/git-worktree)). Sessions are better than subagents for this: lanes
-run for a long time and the operator may want to talk to one.
+Each lane is its own agent in its own git worktree, on the strongest model
+available. Any coding agent can run a lane; what differs is how they are
+started. The plainest way works everywhere: a worktree per lane by hand
+([`git worktree add`](https://git-scm.com/docs/git-worktree)) and one agent
+session started in each, from its own terminal, with the brief as its first
+message. Where the harness can start parallel agents itself, use that
+instead. In the Claude Code desktop app, for example, `start_session` with
+`use_worktree: true` and `context` "fresh" gives each lane a session the
+operator can open and steer, and elsewhere in Claude Code a subagent with
+worktree isolation (`isolation: "worktree"` on the Agent tool) works.
+Separate sessions are better than subagents for this: lanes run for a long
+time and the operator may want to talk to one.
 
 Every brief is self-contained and has:
 

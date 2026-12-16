@@ -30,8 +30,33 @@ session from then on; the skills load when a job calls for one. Start a
 new session and work as usual. Each piece is described below, and any
 rule can be [turned off](#turning-a-rule-off).
 
-Each skill is a plain `SKILL.md` folder, so it works in Claude Code and in
-any agent that reads the same format.
+### Other agents
+
+Nothing here needs Claude. The skills are plain `SKILL.md` folders in the
+open [Agent Skills](https://agentskills.io/specification) format, and the
+rules are plain markdown. Codex, Gemini CLI, Cursor, GitHub Copilot and
+OpenCode all read skills from `~/.agents/skills`:
+
+```bash
+git clone https://github.com/snowbldr/aigloo.git ~/aigloo
+mkdir -p ~/.agents/skills
+for s in ~/aigloo/skills/*/; do ln -s "${s%/}" ~/.agents/skills/; done
+```
+
+Those agents load always-on instructions from a file rather than a plugin,
+so `hooks/agents-md.sh` writes the rules into one, between two marker
+lines, and leaves the rest of the file alone. Run it again after a
+`git pull` to update them.
+
+| Agent | Command |
+|---|---|
+| Codex | `sh ~/aigloo/hooks/agents-md.sh ~/.codex/AGENTS.md` |
+| Gemini CLI | `sh ~/aigloo/hooks/agents-md.sh ~/.gemini/GEMINI.md` |
+| GitHub Copilot CLI | `sh ~/aigloo/hooks/agents-md.sh ~/.copilot/copilot-instructions.md` |
+| OpenCode | `sh ~/aigloo/hooks/agents-md.sh ~/.config/opencode/AGENTS.md` |
+| Cursor | `sh ~/aigloo/hooks/agents-md.sh AGENTS.md` in a project (Cursor keeps its user rules in its settings, not in a file) |
+
+The file locations are from each agent's own docs as read on 2026-12-15.
 
 ## Skills
 
@@ -74,10 +99,12 @@ project's `.claude/settings.json` for that project alone.
 ```
 
 Names are separated by commas or spaces, and `all` turns every rule off.
-It takes effect in the next session.
+It takes effect in the next session. With another agent, set it when
+writing the rules file:
+`AIGLOO_RULES_OFF=coding-laws sh ~/aigloo/hooks/agents-md.sh ~/.codex/AGENTS.md`.
 
-To use a rule without the plugin, paste its `RULE.md` into your
-`CLAUDE.md`, or your agent's `AGENTS.md`, under its own heading.
+To use one rule alone, paste its `RULE.md` into your `CLAUDE.md` or
+`AGENTS.md` under its own heading.
 
 ## Install
 
@@ -140,7 +167,8 @@ small Python tool through [uv](https://docs.astral.sh/uv/) (or any Python
 with trimesh and manifold3d). evolve needs Go 1.24 or later: the problem
 is a small Go program built on its package. encounter's helpers need bash, Node or Go,
 whichever you use. harden-project's drop-in files need bash and git (jq
-if you have it).
+if you have it); its agent guard plugs into Claude Code, Codex, Gemini CLI,
+Cursor and GitHub Copilot.
 
 ## License
 
