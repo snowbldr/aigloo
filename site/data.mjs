@@ -73,7 +73,7 @@ export const SKILLS = [
     ],
     proof: {
       img: 'img/3-sprint-winners.png',
-      alt: 'Four searched path networks, each a loop around the pond with diagonal shortcuts, scoring 149.9 to 151.7',
+      alt: 'Four searched path networks, scoring 151.0 to 152.7: two loop around the pond, two run a bar across the top with branches down to the low gates',
       file: 'skills/evolve/example/results/README.md',
       text: 'See the whole run, with the commands, pictures and scores'
     }
