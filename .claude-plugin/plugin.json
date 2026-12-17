@@ -1,7 +1,7 @@
 {
   "name": "aigloo",
   "description": "Rules and skills that help AI coding agents work better. Five always-on rules (finish what was asked and prove it, back your claims, coding laws, check your understanding, project hardening), each of which can be turned off, and skills for whole-project audits, hardening a project, honest optimizing, design search, grounded research, 3D print coupons and print debugging, and session narration as a tabletop encounter.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": { "name": "snowbldr" },
   "homepage": "https://github.com/snowbldr/aigloo",
   "repository": "https://github.com/snowbldr/aigloo",
