@@ -1,12 +1,28 @@
 {
-  "description": "Adds the aigloo rules to every session's context, except the ones turned off in AIGLOO_RULES_OFF",
+  "description": "Adds each aigloo rule to every session's context, except the ones turned off in AIGLOO_RULES_OFF. One hook per rule, because Claude Code cuts a long hook output to a preview: a new rule needs its own line here.",
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh\""
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh\" back-your-claims"
+          },
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh\" check-your-understanding"
+          },
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh\" coding-laws"
+          },
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh\" project-hardening"
+          },
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh\" what-done-means"
           }
         ]
       }

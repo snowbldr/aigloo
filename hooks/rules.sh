@@ -8,10 +8,20 @@
 #   "env": { "AIGLOO_RULES_OFF": "coding-laws, check-your-understanding" }
 #
 # Names are separated by commas or spaces. "all" turns every rule off.
+#
+# With rule names as arguments it prints only those. hooks.json runs it
+# once per rule: Claude Code cuts one hook's output past about 10,000
+# characters down to a short preview, and all the rules together are more
+# than that. With no arguments it prints every rule (agents-md.sh uses it).
 root=${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}
 off=" $(printf '%s' "${AIGLOO_RULES_OFF:-}" | tr ',\n\t' '   ') "
 case "$off" in *" all "*) exit 0 ;; esac
-for rule in "$root"/rules/*/RULE.md; do
+if [ $# -gt 0 ]; then
+  set -- $(for n in "$@"; do printf '%s\n' "$root/rules/$n/RULE.md"; done)
+else
+  set -- "$root"/rules/*/RULE.md
+fi
+for rule in "$@"; do
   [ -f "$rule" ] || continue
   name=$(basename "$(dirname "$rule")")
   case "$off" in *" $name "*) continue ;; esac
