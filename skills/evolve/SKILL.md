@@ -143,6 +143,15 @@ to a drawn target, scored the same under every turn and mirror. Its
 results README; read it when the thing being searched is the settings of
 a simulation rather than the design itself.
 
+`example/igloo/` is a third: a layout with physics. It searches
+snow-block shelters (domes, pillars, tunnels, banking) for warmth against
+building time, with membrane statics, a heat and air balance fitted to
+measured igloos where data exists, and a picture that renders exactly the
+design that was scored. Its results README walks from the classic igloo
+to the search's best one change at a time; read it when the score is a
+physical model with measured and chosen parts, and see how it says which
+is which.
+
 Use any Go library the problem needs (fluent-sdfx for printable geometry,
 say); `go mod tidy` fetches it.
 
