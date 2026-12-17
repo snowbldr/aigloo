@@ -10,10 +10,10 @@ export const RULES = [
     name: 'what-done-means',
     file: 'rules/what-done-means/RULE.md',
     line: 'Done means everything that was asked, with proof.',
-    more: 'Write the done condition before the work. Shortcuts in how, never in what. A claim of done carries its evidence, requirement by requirement. Stop the line on a defect. Answer first.',
+    more: 'Write the done condition before the work. Shortcuts in how, never in what. When it says done, it shows proof for each thing asked: the command and what it printed, the passing test, or the file changed. Stop the line on a defect. Answer first.',
     detail: [
       'Agents like to say done. This rule makes the word mean something. Before the work starts, the agent writes down what finished looks like, as an outcome someone could observe. It may take any shortcut in how it gets there, but it may not quietly drop a requirement: shrinking the job is your call.',
-      'A claim of done comes with its proof, one line per requirement: the command and its output, the test, the file. When it finds something broken that it cannot fix, it stops and says so instead of shipping around it. And "not done, here is what remains" is a normal answer.'
+      'When it says it\'s done, it shows proof for each thing you asked for: the command it ran and what it printed, the test that passes, or the file it changed. When it finds something broken that it cannot fix, it stops and says so instead of shipping around it. And "not done, here is what remains" is a normal answer.'
     ]
   },
   {
@@ -60,7 +60,8 @@ export const RULES = [
 
 // One section of the page per skill, in this order. To add a skill, add an
 // entry: `title` and `pitch` are what the page says, and `proof` is an
-// optional picture (with its pixel size) and a link. Each section gets its own snowflake.
+// optional picture (with its pixel size) and a link; `list` is an optional
+// bulleted list after the pitch. Each section gets its own snowflake.
 export const SKILLS = [
   {
     name: 'evolve',
@@ -69,22 +70,23 @@ export const SKILLS = [
     title: 'Evolve solutions',
     pitch: [
       'A shape, a layout, a schedule, a set of parameters: if you can say what good looks like, evolve can search for it. It turns that into a score, proves the score on answers you already know, then breeds thousands of candidates and keeps the best.',
-      'Shown a drawing of a snowflake, it searched a snow growth model for the settings that grow one like it: an exact match for a plate, and ferns this close in under half a minute a search.'
+      'Asked for a warmer igloo, a one-minute search found one 13 °C warmer than the classic.'
     ],
     proof: {
-      img: 'img/snowflake-fern.png', width: 1330, height: 386,
-      alt: 'A drawn fern-like snowflake beside three grown by the search, likeness 72.3 to 76.7. Each grown flake lies over the drawing: white where both have ice, blue where extra ice grew, pink where the drawing has ice that did not grow.',
-      file: 'skills/evolve/example/snowflake/results/README.md',
+      img: 'img/igloo.png', width: 1448, height: 908,
+      alt: 'Four igloos at night, each with its plan in the corner. The classic igloo, -19.3 C inside. Three small domes, -19.7 C, where only three people fit. A ring vault on a pillar, -20.0 C and 6.2 hours to build. The search\'s best, -6.3 C: one banked dome with a tunnel that turns at the wall and runs alongside it.',
+      file: 'skills/evolve/example/igloo/results/README.md',
       text: 'See the whole run, with the commands, pictures and scores'
     }
   },
   {
     name: 'print-coupons',
     line: 'Prove the fit before the long print.',
-    more: 'Cuts small test pieces from the real model: holes, pegs, thin walls, overhangs. Ladders one clearance at a time and plates them as named 3MF objects.',
+    more: 'Cuts small test pieces from the real model: holes, pegs, thin walls, overhangs. Parts that move or connect come as matching pairs in a few clearances, all on one small plate.',
     title: 'Stop wasting filament',
     pitch: [
       'Before an eight-hour print, print-coupons cuts small test pieces from your real model: the holes, the pegs, the thin walls, the overhangs.',
+      'Parts that move or connect are cut as matching pairs, each in a few clearances side by side, so one small plate finds the fit for every hinge, snap and thread.',
       'Twenty minutes later you know it fits, instead of finding out at hour seven.'
     ]
   },
@@ -100,10 +102,17 @@ export const SKILLS = [
   {
     name: 'fixparty',
     line: 'Audit a whole project, and fix what it finds.',
-    more: 'Splits the project into lanes, runs each in its own worktree, verifies and merges, and hands you one ranked list of the decisions only you can make.',
+    more: 'Splits the project into lanes (each major part, security, UX, reliability, and more when there is a reason), runs each in its own worktree, verifies and merges, and hands you one ranked list of the decisions only you can make.',
     title: 'Audit a whole project, and fix it',
     pitch: [
-      'fixparty splits your project into lanes, sends a session down each one, checks and merges the fixes, and hands you one short list of the decisions only you can make.'
+      'fixparty splits your project into lanes, sends a session down each one, checks and merges the fixes, and hands you one short list of the decisions only you can make. The lanes:'
+    ],
+    list: [
+      'one for each major part of your project',
+      'security, everywhere',
+      'UX, walking the app as its user would',
+      'reliability: timeouts, retries, stuck states, silent failures',
+      'and when there is a reason: data and schema, tests and CI, unfinished work, performance'
     ]
   },
   {

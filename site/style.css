@@ -21,7 +21,10 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--night); }
+/* Clip sideways on the root as well as the body: phone Safari ignores the
+   body's overflow, and the aurora and drifting flakes reach past the edges,
+   so the page came out wider than the screen. */
+html { background: var(--night); overflow-x: hidden; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -283,6 +286,9 @@ footer {
 
 /* Everything inside */
 .inside-cols { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; margin-top: 2rem; }
+.pitch-list { margin: 0.4rem 0 1rem; padding-left: 1.3rem; max-width: var(--measure); color: rgba(234, 247, 255, 0.78); }
+.pitch-list li { margin: 0.2rem 0; }
+.pitch-list li::marker { color: rgba(115, 245, 217, 0.8); }
 .inside ul { margin: 0.8rem 0 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; }
 .inside li p { margin: 0.25rem 0 0; color: rgba(234, 247, 255, 0.78); max-width: var(--measure); }
 .col-title { margin: 0; color: var(--frost); font-weight: 600; }

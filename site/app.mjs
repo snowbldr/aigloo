@@ -72,6 +72,7 @@ const SkillSection = s => Section(s.name,
   Tool(s.name),
   h2(s.title),
   ...s.pitch.map(t => p(t)),
+  ...(s.list ? [ul({ class: 'pitch-list' }, ...s.list.map(t => li(t)))] : []),
   ...(s.proof
     ? [img({ src: s.proof.img, alt: s.proof.alt, loading: 'lazy', width: s.proof.width, height: s.proof.height }),
         p({ class: 'small' }, a({ href: blob(s.proof.file) }, s.proof.text), '.')]
@@ -80,7 +81,7 @@ const SkillSection = s => Section(s.name,
 
 const STEPS = [
   Chapter(null, 'AI is like snow',
-    'Building things that last from snow takes skill: that is what aigloo gives you. The rules and skills guide your agents to help ensure that the projects you build will last.'),
+    'Building sturdy things from snow takes skill, aigloo gives you rules and skills to ensure your projects stay standing.'),
   Chapter('rules', 'Agents need rules',
     'These always-on rules ensure your agents make good choices and get the job done right.'),
   ...RULES.map(RuleSection),
@@ -173,7 +174,7 @@ const Inside = () => section({ id: 'inside', class: 'inside', 'aria-labelledby':
       ul(...SKILLS.map(s => li(Tool(s.name), p(s.line, ' ', s.more))))
     )
   ),
-  p({ class: 'small' }, 'Every rule and skill was written from runs that actually worked. ',
+  p({ class: 'small' },
     a({ href: blob('rules/coding-laws/HISTORY.md') }, 'Where the coding laws come from'), '.')
 )
 

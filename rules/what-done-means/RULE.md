@@ -15,10 +15,10 @@
   Dropping or shrinking a requirement is the user's call, not yours.
   ([Simon: satisfice](https://en.wikipedia.org/wiki/Satisficing) on the method,
   never on the spec.)
-- A claim of done is a short proof: each requirement, one line each, with
-  its evidence (the command run and its output, the test, the file, the
-  link). A report, yours or another agent's, is not evidence; the thing it
-  points to is. Say what would make you wrong, and check it. ([Lamport:
+- When you say it's done, show proof for each thing that was asked, one
+  line each: the command you ran and what it printed, the test that
+  passes, the file you changed, or the link to the result. A report, yours
+  or another agent's, is not proof; the thing it points to is. Say what would make you wrong, and check it. ([Lamport:
   structured proofs](https://lamport.azurewebsites.net/pubs/proof.pdf). [Feynman: you are the easiest person
   to fool](https://calteches.library.caltech.edu/51/2/CargoCult.htm).)
 - Stop the line on a defect. When you find something broken that you

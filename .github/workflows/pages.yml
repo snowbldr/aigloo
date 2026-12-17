@@ -3,7 +3,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'skills/evolve/example/results/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'skills/evolve/example/igloo/results/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
